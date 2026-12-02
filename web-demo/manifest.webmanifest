@@ -1,0 +1,19 @@
+{
+  "name": "Voice for the Wise",
+  "short_name": "Wise",
+  "description": "A gentle voice companion for conversation, reminders, stories and family connection.",
+  "start_url": "./#try",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#f6f4ed",
+  "theme_color": "#edf0e7",
+  "icons": [
+    {
+      "src": "./wise-icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
