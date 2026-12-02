@@ -37,7 +37,7 @@ Features such as health tracking, caregiver dashboards, mood analytics, news and
 | Folder | What it contains |
 |---|---|
 | [`web-demo/`](web-demo/) | Working web demo of Wise (single HTML page, no install needed) |
-| [`mobile-app/`](mobile-app/) | Place for the mobile app source (MIT App Inventor screens) |
+| `web-demo/` | The current interactive browser prototype |
 | [`docs/`](docs/) | Reports, product survey, presentation and one-pager |
 | [`assets/`](assets/) | Images used in this README |
 
@@ -47,7 +47,7 @@ Features such as health tracking, caregiver dashboards, mood analytics, news and
 2. Open `web-demo/index.html` in **Chrome or Edge**.
 3. For voice input (microphone), serve it from localhost, for example with the *Live Server* extension in VS Code, then allow microphone access.
 
-The demo has five screens: **Chat**, **Talk**, **Reminders**, **Music & Stories** and **Daily check-in**, plus a *Family view* showing what a relative would see. Language and spoken prompts can be changed from the top bar of the phone.
+The demo includes **Chat**, **Talk**, **Reminders**, **Music & Stories**, **Daily check-in**, and a **Family view**. It also includes additional prototype screens for emergency help, medicines, family messages, memories, daily routine, a memory game, voice diary, events, and accessibility settings. Language and spoken prompts can be changed from the phone's top bar.
 
 > This is a student demo. Replies are simple samples and do not replace help from family, caregivers or health professionals. Hindi and Kannada text is a first draft and should be checked by a native speaker.
 
@@ -67,7 +67,7 @@ We studied 10 existing products to see what works and what doesn't. Full details
 
 ## Tech approach
 
-- **Built so far:** four MIT App Inventor screens (Talk, Reminders, Stories, Check-in) plus the web demo in this repo
+- **Built so far:** an interactive browser prototype with voice interaction, reminders, stories, check-ins, family-view demonstrations and accessibility settings
 - **Planned approach:** voice-first AI companion using speech recognition + text-to-speech, deployed on a tablet or smart speaker
 - **Web demo uses:** plain HTML, CSS and JavaScript, with the browser's built-in speech features
 
@@ -76,7 +76,7 @@ We studied 10 existing products to see what works and what doesn't. Full details
 - [x] Problem validation with residents of an old age home
 - [x] Product survey and competitor analysis
 - [x] Four-screen app prototype and working web demo
-- [ ] Merge all four screens into one main app
+- [ ] Refine the unified app experience and test each screen
 - [ ] Let people talk to Wise by voice, not only taps
 - [ ] Add more languages, checked by native speakers
 - [ ] Test with real users and improve
