@@ -1,5 +1,7 @@
 # Voice for the Wise
 
+**Live app:** [Open Voice for the Wise](https://krishitha11.github.io/voice-for-the-wise/)
+
 > A friendly, voice-first companion prototype for older adults, with warm conversation, stories, music, reminders, daily check-ins, and family connection features.
 
 **SDG 3: Good Health and Well-Being** · Atria Institute of Technology, Bengaluru  
