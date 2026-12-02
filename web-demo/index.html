@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Wise: a friendly voice companion</title>
+<style>
+:root{
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+  --bg:#f6f7fb; --surface:#ffffff; --text:#1c2033; --muted:#5b617a;
+  --primary:#3f51b5; --primary-text:#ffffff; --green:#2e7d32; --red:#c62828; --grey:#455a64;
+  --soft:#e8eaf6; --border:#d9dcee;
+}
+/* Wise's visual identity: warm paper, deep teal and a sunrise accent. */
+:root{--bg:#f7f3eb;--surface:#fffdf8;--text:#193b3c;--muted:#587071;--primary:#176b68;--primary-text:#fffdf8;--green:#4d7651;--red:#b75445;--grey:#496064;--soft:#e9f1eb;--border:#d9e3da;--sun:#f0b84d;--coral:#e7886d}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#12141f; --surface:#1c2030; --text:#eef0fa; --muted:#a4aac6;
+    --primary:#7986cb; --primary-text:#101322; --green:#66bb6a; --red:#ef5350; --grey:#90a4ae;
+    --soft:#262b42; --border:#343a58;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#12141f; --surface:#1c2030; --text:#eef0fa; --muted:#a4aac6;
+  --primary:#7986cb; --primary-text:#101322; --green:#66bb6a; --red:#ef5350; --grey:#90a4ae;
+  --soft:#262b42; --border:#343a58;
+}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans","Noto Sans Devanagari","Noto Sans Kannada",sans-serif;line-height:1.55}
+body{background:radial-gradient(ellipse at 8% 18%,rgba(240,184,77,.16),transparent 27rem),radial-gradient(ellipse at 95% 44%,rgba(23,107,104,.08),transparent 30rem),var(--bg)}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:rgba(255,253,248,.94);border-bottom:1px solid var(--border);backdrop-filter:blur(14px)}
+.bar{max-width:1000px;margin:0 auto;padding:12px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.logo{font-weight:850;font-size:1.45rem;letter-spacing:-.04em;color:var(--primary);display:flex;align-items:center;gap:9px}
+.logo:before{content:"✳";display:grid;place-items:center;width:30px;height:30px;border-radius:11px;background:var(--sun);color:#193b3c;font-size:1.1rem}
+nav a{color:var(--muted);text-decoration:none;margin-left:16px;font-weight:600}
+nav a:hover{color:var(--primary)}
+main{max-width:1000px;margin:0 auto;padding:0 20px 48px}
+.hero{position:relative;isolation:isolate;overflow:hidden;margin-top:34px;padding:66px 24px 60px;text-align:center;border:1px solid rgba(23,107,104,.12);border-radius:34px;background:linear-gradient(130deg,rgba(255,253,248,.96),rgba(232,241,232,.93));box-shadow:0 24px 60px rgba(36,73,63,.08)}
+.hero:before,.hero:after{position:absolute;z-index:-1;display:grid;place-items:center;border-radius:50%;font-size:2rem}
+.hero:before{content:"♪";width:90px;height:90px;left:6%;top:12%;color:#176b68;background:rgba(255,255,255,.64);transform:rotate(-14deg)}
+.hero:after{content:"♡";width:74px;height:74px;right:8%;bottom:12%;color:#b75445;background:rgba(240,184,77,.25);transform:rotate(12deg)}
+.hero h1{max-width:780px;margin:12px auto 14px;font-family:Georgia,"Times New Roman",serif;font-size:clamp(2.4rem,7vw,4.5rem);letter-spacing:-.045em;line-height:1.02}
+.hero .eyebrow{display:inline-block;margin:0;padding:7px 14px;border:1px solid rgba(23,107,104,.2);border-radius:999px;background:#fffdf8;color:var(--primary);font-size:.88rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
+.hero p{max-width:620px;margin:0 auto 24px;color:var(--muted);font-size:1.15rem}
+.cta{display:inline-block;background:var(--primary);color:var(--primary-text);padding:15px 30px;border-radius:999px;font-weight:750;text-decoration:none;font-size:1.1rem;box-shadow:0 8px 18px rgba(23,107,104,.2)}
+section{margin-top:56px}
+h2{font-size:1.7rem;margin:0 0 8px}
+.sub{color:var(--muted);margin:0 0 24px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:22px;padding:22px;box-shadow:0 8px 24px rgba(36,73,63,.045)}
+.card h3{margin:0 0 6px;font-size:1.15rem}
+.card p{margin:0 0 12px;color:var(--muted)}
+.card button{font:inherit;font-weight:600;color:var(--primary);background:none;border:0;padding:0;cursor:pointer;text-decoration:underline}
+.demo-wrap{display:flex;flex-wrap:wrap;gap:32px;align-items:flex-start;justify-content:center}
+.phone{width:100%;max-width:400px;background:var(--surface);border:9px solid #193b3c;border-radius:38px;overflow:hidden;box-shadow:0 18px 48px rgba(25,59,60,.22)}
+.phone-top{background:var(--primary);color:var(--primary-text);padding:12px 16px;font-weight:700;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.vbtn{font:inherit;font-weight:700;border:0;border-radius:8px;padding:4px 10px;background:var(--surface);color:var(--text);cursor:pointer}
+.phone-top select{font:inherit;border-radius:8px;border:0;padding:4px 6px;background:var(--surface);color:var(--text)}
+#screen{padding:18px;min-height:520px;display:flex;flex-direction:column;gap:14px}
+#screen h3{font-size:2rem;text-align:center;margin:4px 0 0;line-height:1.2}
+.big{font:inherit;font-size:1.5rem;font-weight:700;border:0;border-radius:16px;padding:20px 12px;width:100%;cursor:pointer;color:#fff}
+.big:active{transform:scale(.98)}
+.b-blue{background:#3f51b5}.b-green{background:#2e7d32}.b-red{background:#c62828}.b-grey{background:#455a64}.b-purple{background:#6a1b9a}.b-teal{background:#00796b}
+.box{background:var(--soft);border-radius:14px;padding:18px;font-size:1.35rem;min-height:130px;display:flex;align-items:center;justify-content:center;text-align:center}
+.story{justify-content:flex-start;text-align:left;font-size:1.15rem;min-height:200px}
+.rem{font:inherit;font-size:1.4rem;text-align:left;background:var(--soft);color:var(--text);border:3px solid transparent;border-radius:14px;padding:16px;cursor:pointer;width:100%}
+.rem.sel{border-color:var(--primary);font-weight:700}
+.log{background:var(--soft);border-radius:14px;padding:12px;min-height:200px;max-height:300px;overflow:auto;display:flex;flex-direction:column;gap:10px}
+.msg{padding:12px 14px;border-radius:14px;font-size:1.25rem;max-width:92%;line-height:1.4}
+.msg.me{align-self:flex-end;background:var(--primary);color:var(--primary-text)}
+.msg.wise{align-self:flex-start;background:var(--surface);border:1px solid var(--border)}
+.inrow{display:flex;gap:10px}
+.inrow input{flex:1;min-width:0;font:inherit;font-size:1.3rem;padding:14px;border-radius:12px;border:2px solid var(--border);background:var(--surface);color:var(--text)}
+.inrow .big{width:auto;padding:14px 20px;font-size:1.3rem}
+.status{min-height:1.4em;text-align:center;color:var(--muted);font-size:1.05rem}
+.side{max-width:360px;flex:1 1 260px}
+.side ul{padding-left:20px;color:var(--muted)}
+.note{font-size:.95rem;color:var(--muted);background:var(--soft);border-radius:12px;padding:12px 14px}
+footer{text-align:center;color:var(--muted);padding:28px 20px 40px;font-size:.95rem}
+.menu{display:flex;flex-direction:column;gap:14px}
+.welcome-card{position:relative;overflow:hidden;padding:20px 18px 22px;border-radius:22px;background:linear-gradient(145deg,#f9e9cb,#fff6e8 66%,#e8f1e9);text-align:left}
+.welcome-card:after{content:"☀";position:absolute;right:14px;top:5px;color:#de9e2b;font-size:3rem;opacity:.8}
+.welcome-card .welcome-kicker{margin:0 0 4px;color:#8a6030;font-size:.85rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase}
+.welcome-card h4{max-width:260px;margin:0 0 5px;font-family:Georgia,"Times New Roman",serif;font-size:1.55rem;line-height:1.15}
+.welcome-card p:last-child{max-width:270px;margin:0;color:#4e6260;font-size:1rem}
+.menu .big{border-radius:18px;text-align:left;padding:17px 20px}
+.menu .big:before{display:inline-grid;place-items:center;width:34px;height:34px;margin-right:11px;border-radius:12px;background:rgba(255,255,255,.22);font-size:1.05rem;vertical-align:middle}
+.menu .big[data-go="chat"]:before{content:"☏"}.menu .big[data-go="talk"]:before{content:"♡"}.menu .big[data-go="rem"]:before{content:"◷"}.menu .big[data-go="stories"]:before{content:"♫"}.menu .big[data-go="checkin"]:before{content:"☀"}
+section h2{font-family:Georgia,"Times New Roman",serif;font-size:2rem;letter-spacing:-.025em}
+@media(max-width:560px){.hero{margin-top:18px;padding:48px 18px}.hero:before{left:2%;top:4%;width:55px;height:55px;font-size:1.3rem}.hero:after{right:2%;bottom:4%;width:52px;height:52px;font-size:1.3rem}}
+button,a,select,input{ -webkit-tap-highlight-color:transparent }
+button{transition:transform .16s ease,filter .16s ease,box-shadow .16s ease}
+button:hover{filter:brightness(1.08);box-shadow:0 5px 14px rgba(30,40,80,.16)}
+button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #ffb300;outline-offset:3px}
+.big:hover,.rem:hover{transform:translateY(-2px)}
+.msg{animation:appear .22s ease both}
+@keyframes appear{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}
+@media(max-width:560px){.bar{padding:10px 14px}nav a{margin-left:8px;font-size:.9rem}.hero{padding-top:38px}main{padding-right:14px;padding-left:14px}}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#121b1b;--surface:#1d2927;--text:#edf3ea;--muted:#b1c4bd;--primary:#72b9a7;--primary-text:#10201c;--green:#75a879;--red:#e38e7a;--grey:#829d99;--soft:#263633;--border:#3a514b;--sun:#f0b84d}}
+:root[data-theme="dark"]{--bg:#121b1b;--surface:#1d2927;--text:#edf3ea;--muted:#b1c4bd;--primary:#72b9a7;--primary-text:#10201c;--green:#75a879;--red:#e38e7a;--grey:#829d99;--soft:#263633;--border:#3a514b;--sun:#f0b84d}
+.phone{position:relative}
+.fm input,.fm select,.fm textarea,.dt{width:100%;font:inherit;padding:10px;border-radius:12px;border:2px solid var(--border);background:var(--surface);color:var(--text);margin:0 0 8px}
+.dt{font-size:1.15rem}
+.fm button{font:inherit;font-weight:700;padding:9px 14px;border:0;border-radius:10px;background:var(--primary);color:var(--primary-text);cursor:pointer;margin:0 6px 8px 0;text-decoration:none}
+.fl{max-height:250px;overflow:auto;display:flex;flex-direction:column;gap:6px;font-size:.95rem}
+.fl div{padding:8px 10px;border-radius:10px;background:var(--soft)}
+.fl .al{background:#f6d9d3;color:#7a2a1f;font-weight:700}
+.pills{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.pill{background:var(--soft);border-radius:999px;padding:4px 10px;font-size:.85rem;font-weight:700}
+.msg img{max-width:100%;border-radius:10px;margin:6px 0}
+#okOv{position:absolute;inset:0;z-index:9;background:var(--surface);display:flex;flex-direction:column;justify-content:center;gap:18px;padding:24px}
+#okOv h3{font-size:2rem;text-align:center;margin:0}
+.phone.xl .big,.phone.xl .rem,.phone.xl .box,.phone.xl .msg,.phone.xl .dt{font-size:1.8rem}
+.phone.hc{--surface:#000;--soft:#000;--text:#fff;--muted:#fff;--border:#fff;--primary:#ffd400;--primary-text:#000;color:#fff}
+.phone.hc .big{background:#000!important;color:#ffd400!important;border:3px solid #ffd400}
+.phone.hc .box,.phone.hc .rem,.phone.hc .msg{border:2px solid #fff}
+.phone.hc .sel{border-color:#ffd400}
+.phone.hc .msg.me{background:#ffd400;color:#000}
+.hero h1{color:var(--text)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]) header{background:rgba(18,27,27,.94)}:root:not([data-theme="light"]) .hero{background:linear-gradient(130deg,#1d2927,#16211f);border-color:var(--border);box-shadow:0 24px 60px rgba(0,0,0,.35)}:root:not([data-theme="light"]) .hero:before{background:rgba(255,255,255,.08);color:var(--primary)}:root:not([data-theme="light"]) .hero:after{background:rgba(240,184,77,.18);color:var(--red)}:root:not([data-theme="light"]) .hero .eyebrow{background:var(--soft);border-color:var(--border)}}
+:root[data-theme="dark"] header{background:rgba(18,27,27,.94)}:root[data-theme="dark"] .hero{background:linear-gradient(130deg,#1d2927,#16211f);border-color:var(--border);box-shadow:0 24px 60px rgba(0,0,0,.35)}:root[data-theme="dark"] .hero:before{background:rgba(255,255,255,.08);color:var(--primary)}:root[data-theme="dark"] .hero:after{background:rgba(240,184,77,.18);color:var(--red)}:root[data-theme="dark"] .hero .eyebrow{background:var(--soft);border-color:var(--border)}
+</style>
+</head>
+<body>
+<header><div class="bar"><span class="logo">Wise</span><nav><a href="#try">Try it</a><a href="#family">Family view</a><a href="#features">Features</a><a href="#about">About</a></nav></div></header>
+<main>
+  <div class="hero">
+    <p class="eyebrow">WISE · YOUR VOICE COMPANION</p>
+    <h1>A friendly voice companion for older adults</h1>
+    <p>Wise helps older adults feel connected through warm conversation, gentle check-ins, stories, music and everyday reminders. Large buttons and spoken prompts make it simple to use, with English, Hindi and Kannada options.</p>
+    <a class="cta" href="#try">Try Wise</a>
+  </div>
+
+  <section id="try">
+    <h2>Try Wise</h2>
+    <p class="sub">Try conversation, reminders, stories, music and a daily check-in. Change language inside the phone and turn spoken prompts on or off at the top.</p>
+    <div class="demo-wrap">
+      <div class="phone">
+        <div class="phone-top"><span>Wise</span><button id="voiceBtn" class="vbtn" type="button"></button>
+          <select id="lang" aria-label="Language">
+            <option value="en">English</option>
+            <option value="hi">हिन्दी</option>
+            <option value="kn">ಕನ್ನಡ</option>
+          </select>
+        </div>
+        <div id="screen"></div>
+      </div>
+      <div class="side">
+        <h3>How it works</h3>
+        <ul>
+          <li>This is a student demo. Chat uses simple sample replies and does not replace help from family, caregivers or health professionals.</li>
+          <li>Voice uses your browser's speech features. Available voices and microphone support depend on your device and browser.</li>
+          <li>Hindi and Kannada text is a first draft and should be checked by a native speaker.</li>
+        </ul>
+        <p class="note" id="voiceNote"></p>
+      </div>
+    </div>
+  </section>
+
+  <section id="family">
+    <h2>Family view</h2>
+    <p class="sub">What a family member would see and do. It updates live from the phone above. Demo data, stored only in this browser.</p>
+    <div class="grid">
+      <div class="card fm"><h3>🔔 Alerts &amp; activity</h3><div id="fStat" class="pills"></div><div id="fLog" class="fl"></div><p><button data-x="missCI">Simulate missed check-in</button></p></div>
+      <div class="card fm"><h3>💌 Send to Wise</h3><select id="fFrom" aria-label="Sender"></select><textarea id="fTxt" rows="3" placeholder="Greeting, reminder or message"></textarea><input id="fImg" type="file" accept="image/*" aria-label="Photo"><button id="fRec" data-x="fRec">🎙 Record voice note</button><button data-x="fSend">Send</button><p id="fNote" class="note"></p></div>
+      <div class="card fm"><h3>📖 Add a memory or event</h3><textarea id="fMemT" rows="2" placeholder="A family memory or story"></textarea><button data-x="fMem">Add memory</button><input id="fEvN" placeholder="Birthday, festival…"><input id="fEvD" type="date" aria-label="Date"><button data-x="fEv">Add event</button></div>
+      <div class="card"><h3>🔒 Trusted contacts</h3><div id="fCon" class="fl"></div><p class="sub">Only the Wise user can allow or revoke access (Settings in the phone).</p></div>
+    </div>
+  </section>
+
+  <section id="features">
+    <h2>Features</h2>
+    <p class="sub">Simple ways to feel heard, stay connected and enjoy a little company.</p>
+    <div class="grid">
+      <div class="card"><h3>Chat with Wise</h3><p>Speak or type to Wise and get a spoken reply in your language.</p><button data-go="chat">Open in demo</button></div>
+      <div class="card"><h3>Friendly conversation</h3><p>Tap to hear a warm check-in, or chat by voice or text when you want company.</p><button data-go="talk">Open in demo</button></div>
+      <div class="card"><h3>Reminders</h3><p>Pick a reminder, like drinking water or calling family, and have it read out.</p><button data-go="rem">Open in demo</button></div>
+      <div class="card"><h3>Music &amp; Stories</h3><p>A short original melody and a gentle story that can be read aloud, with a Stop button.</p><button data-go="stories">Open in demo</button></div>
+      <div class="card"><h3>Daily check-in</h3><p>Choose how you feel and get a kind, simple reply. Sample responses only, with no medical claims.</p><button data-go="checkin">Open in demo</button></div>
+    </div>
+  </section>
+
+  <section id="about">
+    <h2>About this project</h2>
+    <p class="sub">Wise aims to make everyday companionship and emotional support easier to access through simple voice interaction.</p>
+    <div class="grid">
+      <div class="card"><h3>Mobile app</h3><p>Built in MIT App Inventor with TalkScreen, RemindersScreen, StoriesScreen and CheckInScreen.</p></div>
+      <div class="card"><h3>This website</h3><p>A single web page version of the same screens, with English, Hindi and Kannada.</p></div>
+      <div class="card"><h3>Designed for ease</h3><p>Large text, large buttons, short sentences and a Home button on every screen.</p></div>
+    </div>
+  </section>
+</main>
+<footer>Wise is a student project. All content is sample content.</footer>
+
+<script>
+const L = {
+  en:{chatH:"Chat with Wise",mic:"Speak to Wise",send:"Send",ph:"Or type here",chatStart:"Say hello to Wise!",listening:"Listening…",thinking:"Wise is thinking…",noMic:"Voice input isn’t available here. Open this page in Chrome or Edge using VS Code Live Server (localhost), then allow microphone access. You can type below meanwhile.",micFail:"I couldn’t hear you. Please try again or type.",micPerm:"Microphone permission is blocked. Allow it in the browser’s site settings, then try again.",micQuiet:"I didn’t hear speech. Tap Speak to Wise and try again.",micNetwork:"Speech recognition could not connect. Check your connection, or type below.",offline:"Wise is using simple replies right now.",langName:"English",tts:"en-IN",talkH:"Let’s talk",talkBtn:"Talk to Wise",talkStart:"Tap the button to talk with Wise.",hear:"Hear it aloud",home:"Home",
+    homeWelcome:"It's good to hear from you.",homeKicker:"A little company, whenever you need it",homePrompt:"Would you like to talk, hear a story, or check in?",remH:"Your reminders",remNone:"Tap a reminder to select it.",
+    stH:"Music & Stories",play:"Play music",story:"Tell me a story",stop:"Stop",stStart:"Tap “Tell me a story” to hear one.",stopped:"Playback stopped.",
+    ciH:"How are you feeling today?",
+    menu:{chat:"Chat with Wise",talk:"Talk",rem:"Reminders",stories:"Music & Stories",checkin:"Check-in"},
+    replies:["I’m happy to chat with you!","Would you like to hear a story?","It’s lovely to hear from you.","How is your day going?","I’m always here if you want to talk."],
+    rems:["Take your medicine","Drink some water","Call your family"],
+    storyText:"Once upon a time, a little bird named Pip lived in a tall green tree. Every morning, Pip sang a soft song to the sun. One day, a tired traveler sat under the tree and heard the song. The traveler smiled and felt much better. Pip learned that a kind little song can brighten someone’s whole day.",
+    moods:[["Happy","I’m glad to hear that! I hope your day stays bright."],["Okay","Thank you for telling me. I hope the rest of your day is gentle."],["A little lonely","I’m here if you’d like to talk."]]},
+  hi:{chatH:"वाइज़ से चैट करें",mic:"वाइज़ से बोलें",send:"भेजें",ph:"या यहाँ लिखें",chatStart:"वाइज़ को नमस्ते कहें!",listening:"सुन रहा हूँ…",thinking:"वाइज़ सोच रहा है…",noMic:"यहाँ आवाज़ से बोलना उपलब्ध नहीं है। VS Code Live Server से Chrome या Edge में खोलें और माइक्रोफ़ोन की अनुमति दें। तब तक नीचे लिख सकते हैं।",micFail:"मैं सुन नहीं पाया। कृपया फिर कोशिश करें या लिखें।",micPerm:"माइक्रोफ़ोन की अनुमति बंद है। ब्राउज़र की साइट सेटिंग में अनुमति दें और फिर कोशिश करें।",micQuiet:"आवाज़ नहीं सुनाई दी। फिर से बोलने के लिए बटन दबाएँ।",micNetwork:"वॉइस पहचान सेवा से कनेक्ट नहीं हो सका। इंटरनेट जाँचें या नीचे लिखें।",offline:"अभी वाइज़ सरल जवाब दे रहा है।",langName:"Hindi",tts:"hi-IN",talkH:"आइए बात करें",talkBtn:"वाइज़ से बात करें",talkStart:"वाइज़ से बात करने के लिए बटन दबाएँ।",hear:"ज़ोर से सुनें",home:"होम",
+    homeWelcome:"आपसे फिर बात करके अच्छा लगा।",homeKicker:"जब चाहें, थोड़ी-सी बातचीत",homePrompt:"क्या आप बात करना, कहानी सुनना या अपना हाल बताना चाहेंगे?",remH:"आपके रिमाइंडर",remNone:"कोई रिमाइंडर चुनने के लिए उस पर दबाएँ।",
+    stH:"संगीत और कहानियाँ",play:"संगीत चलाएँ",story:"मुझे कहानी सुनाइए",stop:"रोकें",stStart:"कहानी सुनने के लिए “मुझे कहानी सुनाइए” दबाएँ।",stopped:"चलाना रोक दिया गया।",
+    ciH:"आज आप कैसा महसूस कर रहे हैं?",
+    menu:{chat:"वाइज़ से चैट",talk:"बात करें",rem:"रिमाइंडर",stories:"संगीत और कहानियाँ",checkin:"हाल-चाल"},
+    replies:["आपसे बात करके मुझे खुशी हुई!","क्या आप कोई कहानी सुनना चाहेंगे?","आपकी आवाज़ सुनकर अच्छा लगा।","आपका दिन कैसा चल रहा है?","आप बात करना चाहें तो मैं हमेशा यहाँ हूँ।"],
+    rems:["अपनी दवा लें","थोड़ा पानी पिएँ","अपने परिवार को फ़ोन करें"],
+    storyText:"एक समय की बात है, पिप नाम की एक छोटी चिड़िया एक ऊँचे हरे पेड़ पर रहती थी। हर सुबह पिप सूरज के लिए मीठा गीत गाती थी। एक दिन एक थका हुआ यात्री पेड़ के नीचे बैठा और उसने वह गीत सुना। यात्री मुस्कुराया और उसे बहुत अच्छा लगा। पिप ने सीखा कि एक छोटा-सा प्यारा गीत किसी का पूरा दिन रोशन कर सकता है।",
+    moods:[["खुश","यह सुनकर मुझे बहुत खुशी हुई! आपका दिन उजला रहे।"],["ठीक-ठाक","बताने के लिए धन्यवाद। आपका बाकी दिन शांति से बीते।"],["थोड़ा अकेला","अगर आप बात करना चाहें तो मैं यहाँ हूँ।"]]},
+  kn:{chatH:"ವೈಸ್ ಜೊತೆ ಚಾಟ್",mic:"ವೈಸ್‌ಗೆ ಹೇಳಿ",send:"ಕಳುಹಿಸಿ",ph:"ಅಥವಾ ಇಲ್ಲಿ ಬರೆಯಿರಿ",chatStart:"ವೈಸ್‌ಗೆ ನಮಸ್ಕಾರ ಹೇಳಿ!",listening:"ಕೇಳುತ್ತಿದ್ದೇನೆ…",thinking:"ವೈಸ್ ಯೋಚಿಸುತ್ತಿದೆ…",noMic:"ಇಲ್ಲಿ ಧ್ವನಿ ಇನ್‌ಪುಟ್ ಲಭ್ಯವಿಲ್ಲ. VS Code Live Server ಮೂಲಕ Chrome ಅಥವಾ Edge ನಲ್ಲಿ ತೆರೆಯಿರಿ ಮತ್ತು ಮೈಕ್ರೊಫೋನ್ ಅನುಮತಿಸಿ. ಅಷ್ಟರೊಳಗೆ ಕೆಳಗೆ ಬರೆಯಬಹುದು.",micFail:"ನನಗೆ ಕೇಳಿಸಲಿಲ್ಲ. ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ ಅಥವಾ ಬರೆಯಿರಿ.",micPerm:"ಮೈಕ್ರೊಫೋನ್ ಅನುಮತಿ ನಿರಾಕರಿಸಲಾಗಿದೆ. ಬ್ರೌಸರ್‌ನ ಸೈಟ್ ಸೆಟ್ಟಿಂಗ್‌ಗಳಲ್ಲಿ ಅನುಮತಿಸಿ, ನಂತರ ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.",micQuiet:"ಮಾತು ಕೇಳಿಸಲಿಲ್ಲ. ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಲು ಬಟನ್ ಒತ್ತಿ.",micNetwork:"ಧ್ವನಿ ಗುರುತಿಸುವಿಕೆ ಸಂಪರ್ಕ ಸಾಧ್ಯವಾಗಲಿಲ್ಲ. ಇಂಟರ್ನೆಟ್ ಪರಿಶೀಲಿಸಿ ಅಥವಾ ಕೆಳಗೆ ಬರೆಯಿರಿ.",offline:"ಈಗ ವೈಸ್ ಸರಳ ಉತ್ತರಗಳನ್ನು ನೀಡುತ್ತಿದೆ.",langName:"Kannada",tts:"kn-IN",talkH:"ಮಾತಾಡೋಣ",talkBtn:"ವೈಸ್ ಜೊತೆ ಮಾತನಾಡಿ",talkStart:"ವೈಸ್ ಜೊತೆ ಮಾತನಾಡಲು ಬಟನ್ ಒತ್ತಿ.",hear:"ಗಟ್ಟಿಯಾಗಿ ಕೇಳಿ",home:"ಮುಖಪುಟ",
+    homeWelcome:"ನಿಮ್ಮ ಜೊತೆ ಮತ್ತೆ ಮಾತನಾಡಲು ಸಂತೋಷ.",homeKicker:"ನಿಮಗೆ ಬೇಕಾದಾಗ ಸ್ವಲ್ಪ ಸಂಗಾತಿ",homePrompt:"ಮಾತನಾಡಲು, ಕಥೆ ಕೇಳಲು ಅಥವಾ ನಿಮ್ಮ ಮನದ ಮಾತು ಹೇಳಲು ಇಷ್ಟವೇ?",remH:"ನಿಮ್ಮ ಜ್ಞಾಪನೆಗಳು",remNone:"ಒಂದು ಜ್ಞಾಪನೆಯನ್ನು ಆರಿಸಲು ಅದನ್ನು ಒತ್ತಿ.",
+    stH:"ಸಂಗೀತ ಮತ್ತು ಕಥೆಗಳು",play:"ಸಂಗೀತ ಹಾಕಿ",story:"ಒಂದು ಕಥೆ ಹೇಳಿ",stop:"ನಿಲ್ಲಿಸಿ",stStart:"ಕಥೆ ಕೇಳಲು “ಒಂದು ಕಥೆ ಹೇಳಿ” ಒತ್ತಿ.",stopped:"ಪ್ಲೇಬ್ಯಾಕ್ ನಿಲ್ಲಿಸಲಾಗಿದೆ.",
+    ciH:"ಇಂದು ನಿಮಗೆ ಹೇಗನಿಸುತ್ತಿದೆ?",
+    menu:{chat:"ವೈಸ್ ಜೊತೆ ಚಾಟ್",talk:"ಮಾತು",rem:"ಜ್ಞಾಪನೆಗಳು",stories:"ಸಂಗೀತ ಮತ್ತು ಕಥೆಗಳು",checkin:"ಹೇಗಿದ್ದೀರಿ"},
+    replies:["ನಿಮ್ಮ ಜೊತೆ ಮಾತನಾಡಲು ನನಗೆ ಖುಷಿ!","ಒಂದು ಕಥೆ ಕೇಳುತ್ತೀರಾ?","ನಿಮ್ಮಿಂದ ಕೇಳಲು ಸಂತೋಷ.","ನಿಮ್ಮ ದಿನ ಹೇಗೆ ಸಾಗುತ್ತಿದೆ?","ನೀವು ಮಾತನಾಡಲು ಬಯಸಿದರೆ ನಾನು ಯಾವಾಗಲೂ ಇಲ್ಲಿದ್ದೇನೆ."],
+    rems:["ನಿಮ್ಮ ಔಷಧಿ ತೆಗೆದುಕೊಳ್ಳಿ","ಸ್ವಲ್ಪ ನೀರು ಕುಡಿಯಿರಿ","ನಿಮ್ಮ ಕುಟುಂಬಕ್ಕೆ ಕರೆ ಮಾಡಿ"],
+    storyText:"ಒಂದಾನೊಂದು ಕಾಲದಲ್ಲಿ ಪಿಪ್ ಎಂಬ ಪುಟ್ಟ ಹಕ್ಕಿ ಎತ್ತರದ ಹಸಿರು ಮರದಲ್ಲಿ ವಾಸಿಸುತ್ತಿತ್ತು. ಪ್ರತಿ ಬೆಳಿಗ್ಗೆ ಪಿಪ್ ಸೂರ್ಯನಿಗೆ ಮೃದುವಾಗಿ ಹಾಡುತ್ತಿತ್ತು. ಒಂದು ದಿನ ದಣಿದ ಪ್ರಯಾಣಿಕನೊಬ್ಬ ಮರದ ಕೆಳಗೆ ಕುಳಿತು ಆ ಹಾಡು ಕೇಳಿದ. ಅವನು ನಗುತ್ತಾ ಹೆಚ್ಚು ಹಾಯಾಗಿ ಅನುಭವಿಸಿದ. ಒಂದು ದಯೆಯ ಪುಟ್ಟ ಹಾಡು ಒಬ್ಬರ ಇಡೀ ದಿನವನ್ನು ಬೆಳಗಿಸಬಲ್ಲದು ಎಂದು ಪಿಪ್ ಕಲಿತಿತು.",
+    moods:[["ಖುಷಿಯಾಗಿದ್ದೇನೆ","ಇದನ್ನು ಕೇಳಿ ನನಗೆ ಖುಷಿಯಾಯಿತು! ನಿಮ್ಮ ದಿನ ಪ್ರಕಾಶಮಾನವಾಗಿರಲಿ."],["ಸರಿಯಾಗಿದ್ದೇನೆ","ಹೇಳಿದ್ದಕ್ಕೆ ಧನ್ಯವಾದಗಳು. ನಿಮ್ಮ ಉಳಿದ ದಿನ ಶಾಂತವಾಗಿರಲಿ."],["ಸ್ವಲ್ಪ ಒಂಟಿತನ","ನೀವು ಮಾತನಾಡಲು ಬಯಸಿದರೆ ನಾನು ಇಲ್ಲಿದ್ದೇನೆ."]]}
+};
+
+let chat=[], busy=false, rec=null, usedFallback=true;
+let lang="en", screen="home", reply=null, selRem=-1, storyShown=false, mood=null;
+try{ const s=localStorage.getItem("wise-lang"); if(s && L[s]) lang=s; }catch(e){}
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+
+/* speech */
+let voices=[];
+function loadVoices(){ try{ voices=speechSynthesis.getVoices(); }catch(e){ voices=[]; } updateNote(); }
+if("speechSynthesis" in window){ loadVoices(); speechSynthesis.onvoiceschanged=loadVoices; }
+function hasVoice(){ const p=L[lang].tts.slice(0,2); return voices.some(v=>v.lang.toLowerCase().startsWith(p)); }
+function updateNote(){
+  const n=$("voiceNote"); if(!n) return;
+  if(!("speechSynthesis" in window)) n.textContent="This browser can’t speak aloud, but all text still works.";
+  else if(voices.length && !hasVoice()) n.textContent="No voice for this language was found on your device, so text will show but may not be spoken.";
+  else n.textContent="";
+}
+let voiceOn=true;
+try{ if(localStorage.getItem("wise-voice")==="off") voiceOn=false; }catch(e){}
+const VO={en:["Voice on","Voice off"],hi:["आवाज़ चालू","आवाज़ बंद"],kn:["ಧ್ವನಿ ಆನ್","ಧ್ವನಿ ಆಫ್"]};
+function speak(text,opts){
+  opts=opts||{};
+  const done=()=>{ if(opts.onend) opts.onend(); };
+  if(!voiceOn||!("speechSynthesis" in window)||!text){ done(); return; }
+  if(!opts.queue) speechSynthesis.cancel();
+  const u=new SpeechSynthesisUtterance(text);
+  u.lang=L[lang].tts;
+  const p=L[lang].tts.slice(0,2);
+  const v=voices.find(v=>v.lang.toLowerCase()===L[lang].tts.toLowerCase())||voices.find(v=>v.lang.toLowerCase().startsWith(p));
+  if(v) u.voice=v;
+  u.rate=0.85;
+  if(opts.onend){ u.onend=done; u.onerror=done; }
+  speechSynthesis.speak(u);
+}
+
+/* music: short original melody */
+let ac=null, musicNodes=[], musicTimer=null;
+const MEL=[[392,.5],[440,.5],[523,1],[440,.5],[392,.5],[330,1],[392,.5],[440,.5],[523,.5],[587,.5],[523,1],[392,1],[330,.5],[392,.5],[440,1],[392,2]];
+function stopMusic(){
+  clearTimeout(musicTimer);
+  musicNodes.forEach(o=>{try{o.stop()}catch(e){}});
+  musicNodes=[];
+}
+function playMusic(){
+  stopMusic();
+  try{
+    ac=ac||new (window.AudioContext||window.webkitAudioContext)();
+    if(ac.state==="suspended") ac.resume();
+    let t=ac.currentTime+0.05;
+    MEL.forEach(([f,d])=>{
+      const o=ac.createOscillator(), g=ac.createGain();
+      o.type="sine"; o.frequency.value=f;
+      g.gain.setValueAtTime(0,t);
+      g.gain.linearRampToValueAtTime(0.25,t+0.03);
+      g.gain.setValueAtTime(0.25,t+d*0.75);
+      g.gain.linearRampToValueAtTime(0,t+d*0.95);
+      o.connect(g); g.connect(ac.destination);
+      o.start(t); o.stop(t+d); musicNodes.push(o);
+      t+=d;
+    });
+  }catch(e){}
+}
+function stopAll(){ try{rec&&rec.abort()}catch(e){} stopMusic(); try{speechSynthesis.cancel()}catch(e){} }
+
+/* screens */
+function homeBtn(){ return `<button class="big b-grey" data-act="home">${esc(L[lang].home)}</button>`; }
+function render(){
+  const t=L[lang], el=$("screen"); let h="";
+  if(screen==="home"){
+    h=`<h3>Wise</h3><div class="welcome-card"><p class="welcome-kicker">${esc(t.homeKicker)}</p><h4>${esc(t.homeWelcome)}</h4><p>${esc(t.homePrompt)}</p></div><div class="menu">
+      <button class="big b-teal" data-go="chat">${esc(t.menu.chat)}</button>
+      <button class="big b-blue" data-go="talk">${esc(t.menu.talk)}</button>
+      <button class="big b-green" data-go="rem">${esc(t.menu.rem)}</button>
+      <button class="big b-purple" data-go="stories">${esc(t.menu.stories)}</button>
+      <button class="big b-grey" data-go="checkin">${esc(t.menu.checkin)}</button></div>`;
+  } else if(screen==="talk"){
+    h=`<h3>${esc(t.talkH)}</h3>
+      <button class="big b-blue" data-act="talk">${esc(t.talkBtn)}</button>
+      <div class="box" aria-live="polite">${esc(reply!==null?t.replies[reply]:t.talkStart)}</div>
+      <button class="big b-green" data-act="speakReply">${esc(t.hear)}</button>${homeBtn()}`;
+  } else if(screen==="rem"){
+    h=`<h3>${esc(t.remH)}</h3>`+t.rems.map((r,i)=>`<button class="rem ${i===selRem?"sel":""}" data-rem="${i}">${esc(r)}</button>`).join("")+
+      `<div class="box" aria-live="polite">${esc(selRem>=0?t.rems[selRem]:t.remNone)}</div>
+      <button class="big b-green" data-act="speakRem">${esc(t.hear)}</button>${homeBtn()}`;
+  } else if(screen==="stories"){
+    h=`<h3>${esc(t.stH)}</h3>
+      <button class="big b-blue" data-act="play">${esc(t.play)}</button>
+      <button class="big b-green" data-act="story">${esc(t.story)}</button>
+      <button class="big b-red" data-act="stop">${esc(t.stop)}</button>
+      <div class="box story" aria-live="polite">${esc(storyShown?t.storyText:t.stStart)}</div>${homeBtn()}`;
+  } else if(screen==="chat"){
+    const msgs=chat.map(m=>`<div class="msg ${m.role==="user"?"me":"wise"}">${esc(m.content)}</div>`).join("")+(busy?`<div class="msg wise">${esc(t.thinking)}</div>`:"");
+    h=`<h3>${esc(t.chatH)}</h3>
+      <div class="log" aria-live="polite">${msgs||`<div class="msg wise">${esc(t.chatStart)}</div>`}</div>
+      <div class="status" id="chatStatus">${usedFallback?esc(t.offline):""}</div>
+      <button class="big b-blue" data-act="mic">${esc(t.mic)}</button>
+      <div class="inrow"><input id="chatIn" type="text" placeholder="${esc(t.ph)}" autocomplete="off" aria-label="${esc(t.ph)}"><button class="big b-green" data-act="send">${esc(t.send)}</button></div>
+      ${homeBtn()}`;
+  } else if(screen==="checkin"){
+    const cols=["b-green","b-blue","b-purple"];
+    h=`<h3>${esc(t.ciH)}</h3>`+t.moods.map((m,i)=>`<button class="big ${cols[i]}" data-mood="${i}">${esc(m[0])}</button>`).join("")+
+      `<div class="box" aria-live="polite">${mood!==null?esc(t.moods[mood][1]):""}</div>
+      <button class="big b-blue" data-go="talk">${esc(t.talkBtn)}</button>${homeBtn()}`;
+  }
+  el.innerHTML=h;
+  const lg=el.querySelector(".log"); if(lg) lg.scrollTop=lg.scrollHeight;
+  document.documentElement.lang=lang==="en"?"en":lang;
+  updateNote(); setVoiceBtn();
+}
+function go(s){ stopAll(); screen=s; render(); }
+
+
+function setStatus(x){ const e=$("chatStatus"); if(e) e.textContent=x; }
+function companionReply(text,t){
+  const x=text.toLowerCase();
+  const hi=lang==="hi", kn=lang==="kn";
+  const has=(en,hin,kan)=>new RegExp(hi?hin:kn?kan:en,"i").test(x);
+  if(has("pain|sick|ill|medicine|doctor|emergency|hurt|health","दर्द|बीमार|दवा|डॉक्टर|आपातकाल|स्वास्थ्य","ನೋವು|ಅನಾರೋಗ್ಯ|ಔಷಧಿ|ವೈದ್ಯ|ತುರ್ತು|ಆರೋಗ್ಯ"))
+    return hi?"यह सुनकर दुख हुआ। कृपया अपने परिवार, देखभाल करने वाले या डॉक्टर से बात करें। अगर तुरंत खतरा है, तो स्थानीय आपातकालीन सेवा को बुलाएँ।":kn?"ಇದನ್ನು ಕೇಳಿ ಬೇಸರವಾಯಿತು. ದಯವಿಟ್ಟು ಕುಟುಂಬದವರು, ಆರೈಕೆದಾರರು ಅಥವಾ ವೈದ್ಯರ ಜೊತೆ ಮಾತನಾಡಿ. ತಕ್ಷಣದ ಅಪಾಯವಿದ್ದರೆ ಸ್ಥಳೀಯ ತುರ್ತು ಸೇವೆಗೆ ಕರೆ ಮಾಡಿ.":"I'm sorry you're dealing with that. Please talk with family, a caregiver or a doctor. If you're in immediate danger, contact local emergency services.";
+  if(has("lonely|alone|miss someone|no one to talk|ಒಂಟಿ|ಒಂಟಿತನ|ಏಕಾಂಗಿ|अकेला|अकेली|अकेलापन|तन्हा"))
+    return hi?"अकेलापन महसूस होना कठिन हो सकता है। मैं अभी आपके साथ हूँ। क्या आप किसी अपने को भी फ़ोन करना चाहेंगे?":kn?"ಒಂಟಿತನ ಕಷ್ಟವಾಗಬಹುದು. ನಾನು ಈಗ ನಿಮ್ಮ ಜೊತೆ ಇದ್ದೇನೆ. ನಿಮಗೆ ಹತ್ತಿರದ ಯಾರಿಗಾದರೂ ಕರೆ ಮಾಡಲು ಇಷ್ಟವೇ?":"Feeling alone can be hard. I'm here with you for a while. Is there someone you care about whom you'd like to call?";
+  if(has("story|stories|कहानी|कथा|ಕಥೆ"))
+    return hi?"ज़रूर, मैं आपको एक छोटी-सी कहानी सुनाता हूँ। कहानी वाले बटन को दबाएँ, या यहीं थोड़ी देर बात करें।":kn?"ಖಂಡಿತ, ಒಂದು ಚಿಕ್ಕ ಕಥೆ ಹೇಳುತ್ತೇನೆ. ಕಥೆಗಳ ಬಟನ್ ಒತ್ತಿ, ಅಥವಾ ಇಲ್ಲಿ ಸ್ವಲ್ಪ ಮಾತನಾಡೋಣ.":"I'd be happy to share a little story. Choose Music and Stories, or stay here and tell me what kind of story you enjoy.";
+  if(has("music|song|गाना|संगीत|ಹಾಡು|ಸಂಗೀತ"))
+    return hi?"संगीत सुनना अच्छा लगता है। संगीत और कहानियाँ चुनें, वहाँ एक छोटी धुन आपका इंतज़ार कर रही है।":kn?"ಸಂಗೀತ ಕೇಳುವುದು ಚೆನ್ನಾಗಿದೆ. ಸಂಗೀತ ಮತ್ತು ಕಥೆಗಳು ಆಯ್ಕೆಮಾಡಿ; ಅಲ್ಲಿ ಒಂದು ಮಧುರ ಧುನಿ ಇದೆ.":"Music can make a quiet moment feel warmer. Open Music and Stories to hear a gentle little tune.";
+  if(has("hello|hi|hey|नमस्ते|नमस्कार|ಹಲೋ|ನಮಸ್ಕಾರ"))
+    return hi?"नमस्ते, आपसे बात करके अच्छा लगा। आज आपका दिन कैसा रहा?":kn?"ನಮಸ್ಕಾರ, ನಿಮ್ಮ ಜೊತೆ ಮಾತನಾಡಲು ಸಂತೋಷ. ಇಂದು ನಿಮ್ಮ ದಿನ ಹೇಗಿತ್ತು?":"Hello, it's lovely to hear from you. How has your day been?";
+  if(has("family|daughter|son|grandchild|परिवार|बेटा|बेटी|पोता|पोती|ಕುಟುಂಬ|ಮಗ|ಮಗಳು|ಮೊಮ್ಮಗ|ಮೊಮ್ಮಗಳು"))
+    return hi?"अपने परिवार की बात करना अच्छा लगता है। आज उनकी कौन-सी बात आपको याद आ रही है?":kn?"ಕುಟುಂಬದ ಬಗ್ಗೆ ಮಾತನಾಡುವುದು ಸಂತೋಷ. ಇಂದು ಅವರ ಯಾವ ನೆನಪು ನಿಮ್ಮ ಮನಸ್ಸಿಗೆ ಬಂದಿದೆ?":"It sounds like your family means a lot to you. What have you enjoyed doing together?";
+  return hi?"मैं आपकी बात सुन रहा हूँ। आज आपके मन में क्या चल रहा है?":kn?"ನಾನು ನಿಮ್ಮ ಮಾತು ಕೇಳುತ್ತಿದ್ದೇನೆ. ಇಂದು ನಿಮ್ಮ ಮನಸ್ಸಿನಲ್ಲಿ ಏನಿದೆ?":"I'm here and listening. What's been on your mind today?";
+}
+function askWise(text){
+  chat.push({role:"user",content:text}); busy=true; render();
+  const t=L[lang];
+  window.setTimeout(()=>{
+    const reply=companionReply(text,t);
+    chat.push({role:"assistant",content:reply}); busy=false;
+    if(screen==="chat"){ render(); speak(reply,{queue:true}); }
+  },450);
+}
+function listen(){
+  const SR=window.SpeechRecognition||window.webkitSpeechRecognition, t=L[lang];
+  if(!SR){ setStatus(t.noMic); return; }
+  try{
+    rec=new SR(); rec.lang=t.tts; rec.interimResults=false; rec.maxAlternatives=1;
+    rec.onresult=ev=>{ const x=ev.results[0][0].transcript.trim(); if(x) askWise(x); };
+    rec.onerror=ev=>{
+      const code=ev&&ev.error;
+      setStatus(code==="not-allowed"||code==="service-not-allowed"?t.micPerm:code==="no-speech"?t.micQuiet:code==="network"?t.micNetwork:t.micFail);
+    };
+    rec.onend=()=>{ if($("chatStatus")&&$("chatStatus").textContent===t.listening) setStatus(""); };
+    setStatus(t.listening); rec.start();
+  }catch(e){ setStatus(t.micFail); }
+}
+function sendTyped(label){
+  const i=$("chatIn"); const v=i?i.value.trim():""; if(!v||busy) return;
+  i.value=""; speak(label); askWise(v);
+}
+document.addEventListener("keydown",e=>{ if(e.key==="Enter"&&e.target&&e.target.id==="chatIn"){ e.preventDefault(); sendTyped(L[lang].send); } });
+function heading(d){ const t=L[lang]; return {chat:t.chatH,talk:t.talkH,rem:t.remH,stories:t.stH,checkin:t.ciH}[d]; }
+function setVoiceBtn(){ const e=$("voiceBtn"); if(e) e.textContent="🔊 "+VO[lang][voiceOn?0:1]; }
+document.addEventListener("click",e=>{
+  const b=e.target.closest("button"); if(!b) return;
+  const t=L[lang];
+  if(b.id==="voiceBtn"){
+    voiceOn=!voiceOn; try{localStorage.setItem("wise-voice",voiceOn?"on":"off")}catch(_){}
+    if(!voiceOn){ try{speechSynthesis.cancel()}catch(_){} stopMusic(); }
+    setVoiceBtn(); if(voiceOn) speak(VO[lang][0]); return;
+  }
+  const inScreen=!!b.closest("#screen");
+  const label=inScreen?b.textContent.trim():"";
+  if(b.dataset.go){
+    const d=b.dataset.go; stopAll(); screen=d; render();
+    if(b.closest(".card")) $("try").scrollIntoView();
+    speak(inScreen?label:t.menu[d]); speak(heading(d),{queue:true}); return;
+  }
+  if(b.dataset.rem!==undefined){ selRem=+b.dataset.rem; render(); speak(t.rems[selRem]); return; }
+  if(b.dataset.mood!==undefined){ mood=+b.dataset.mood; render(); speak(label); speak(t.moods[mood][1],{queue:true}); return; }
+  const a=b.dataset.act; if(!a) return;
+  if(a==="home"){ stopAll(); screen="home"; render(); speak(label); }
+  else if(a==="talk"){ let n; do{ n=Math.floor(Math.random()*t.replies.length);}while(n===reply&&t.replies.length>1); reply=n; render(); speak(label); speak(t.replies[reply],{queue:true}); }
+  else if(a==="speakReply") speak(reply!==null?t.replies[reply]:t.talkStart);
+  else if(a==="speakRem") speak(selRem>=0?t.rems[selRem]:t.remNone);
+  else if(a==="play"){ stopMusic(); speak(label,{onend:playMusic}); }
+  else if(a==="story"){ stopMusic(); storyShown=true; render(); speak(label); speak(t.storyText,{queue:true}); }
+  else if(a==="stop"){ stopAll(); storyShown=false; render(); const box=$("screen").querySelector(".story"); if(box) box.textContent=t.stopped; }
+  else if(a==="mic"){ speak(label,{onend:listen}); }
+  else if(a==="send"){ sendTyped(label); }
+});
+$("lang").value=lang;
+$("lang").addEventListener("change",e=>{
+  lang=e.target.value; try{localStorage.setItem("wise-lang",lang)}catch(_){}
+  stopAll(); render(); speak(L[lang].menu.talk?"Wise":"");
+});
+setVoiceBtn();
+render();
+</script>
+<script>
+(function(){
+const SK="wise-ext",tr=(...a)=>a[{en:0,hi:1,kn:2}[lang]];
+const D={name:"",interest:"old songs",xl:false,hc:false,inact:false,grace:30,ci:0,water:0,meals:[],
+contacts:[{n:"Priya",r:"daughter",ok:true},{n:"Rohan",r:"son",ok:true},{n:"Meera",r:"neighbour",ok:true}],
+meds:[{n:"Morning tablet",t:"8:00 AM"},{n:"After-lunch tablet",t:"2:00 PM"},{n:"Night tablet",t:"9:00 PM"}],
+msgs:[{from:"Priya",txt:"Good morning! Don't forget your walk today. Love you.",a:null,img:null}],
+mem:["Priya was born on a rainy morning in Mysuru, and you named her after your mother.","Rohan's first bicycle was bright red. You held the seat while he learned to ride.","Every Ugadi, the whole family sat together for obbattu and neem-jaggery."],
+ev:[{n:"Priya's birthday",m:11,d:3},{n:"Diwali",m:11,d:8},{n:"Wedding anniversary",m:12,d:12}],diary:[],log:[]};
+let S=D;try{S=Object.assign({},D,JSON.parse(localStorage.getItem(SK)||"{}"))}catch(e){}
+const save=()=>{try{localStorage.setItem(SK,JSON.stringify(Object.assign({},S,{msgs:S.msgs.map(m=>Object.assign({},m,{a:null,img:null}))})))}catch(e){}};
+function log(k,t,al){S.log.unshift({k,t,al:!!al,at:new Date().toLocaleTimeString([],{hour:"2-digit",minute:"2-digit"})});S.log=S.log.slice(0,40);save();famRender()}
+function alertFamily(t){const to=S.contacts.filter(c=>c.ok).map(c=>c.n);log("alert",t+" → notified: "+(to.join(", ")||"nobody (no approved contacts)"),1)}
+const F=[["sos","🚨","b-red",["HELP – Emergency","मदद – आपातकाल","ಸಹಾಯ – ತುರ್ತು"]],
+["meds","💊","b-green",["Medicines","दवाइयाँ","ಔಷಧಿಗಳು"]],
+["family","💌","b-blue",["Family Messages","परिवार के संदेश","ಕುಟುಂಬದ ಸಂದೇಶ"]],
+["mem","📖","b-purple",["My Memories","मेरी यादें","ನನ್ನ ನೆನಪುಗಳು"]],
+["routine","🌅","b-teal",["My Day","मेरा दिन","ನನ್ನ ದಿನ"]],
+["quiz","🧩","b-blue",["Memory Game","याद का खेल","ನೆನಪಿನ ಆಟ"]],
+["diary","🎙","b-purple",["Voice Diary","आवाज़ डायरी","ಧ್ವನಿ ಡೈರಿ"]],
+["events","🎂","b-green",["Birthdays & Festivals","जन्मदिन और त्योहार","ಹುಟ್ಟುಹಬ್ಬ ಮತ್ತು ಹಬ್ಬಗಳು"]],
+["set","⚙️","b-grey",["Settings & Privacy","सेटिंग्स और गोपनीयता","ಸೆಟ್ಟಿಂಗ್ಸ್ ಮತ್ತು ಗೌಪ್ಯತೆ"]]];
+const TT={};F.forEach(f=>TT[f[0]]=f[3]);
+const ttl=s=>TT[s][{en:0,hi:1,kn:2}[lang]];
+const R=["Wake up and stretch gently","Drink a glass of water","Have breakfast","Take a short walk or do gentle exercise","Have lunch and rest","Enjoy evening tea, prayer or music","Have dinner","Get ready for sleep"];
+const Q=[["Who is Priya?",["Your neighbour","Your daughter","Your sister"],1],["Which festival is called the festival of lights?",["Diwali","Ugadi","Sankranti"],0],["Who is Meera?",["Your cousin","Your teacher","Your neighbour"],2],["Which festival begins the Kannada new year?",["Holi","Ugadi","Diwali"],1]];
+const TUNES=[MEL.slice(),[[293,1],[349,1],[392,2],[349,1],[293,1],[262,2],[293,1],[349,1],[392,1],[440,1],[392,2],[262,3]],[[392,1],[330,1],[392,1],[330,1],[392,.5],[330,.5],[262,2],[294,1],[262,1],[220,2]]];
+const JOKE=tr("Teacher: Which tree never grows fruit? Student: The family tree, madam!","टीचर: किस पेड़ पर फल नहीं लगते? बच्चा: वंशवृक्ष पर, मैडम!","ಟೀಚರ್: ಯಾವ ಮರದಲ್ಲಿ ಹಣ್ಣು ಬಿಡುವುದಿಲ್ಲ? ಹುಡುಗ: ವಂಶವೃಕ್ಷದಲ್ಲಿ, ಮೇಡಂ!");
+let sosS="idle",sosC=5,sosI,medA=-1,medT,mi=0,ri=0,qi=0,qs=0,qf="",mr,chunks=[],recUrl=null,iT,iT2;
+function evList(){const n=new Date(),t=new Date(n.getFullYear(),n.getMonth(),n.getDate());return S.ev.map(e=>{let d=new Date(t.getFullYear(),e.m-1,e.d);if(d<t)d.setFullYear(d.getFullYear()+1);return[e,Math.round((d-t)/864e5)]}).sort((a,b)=>a[1]-b[1])}
+const H=b=>`<h3>${esc(ttl(screen))}</h3>${b}${homeBtn()}`;
+const X={
+sos(){return H(sosS==="idle"?`<button class="big b-red" data-x="sosGo">${tr("Send help alert","मदद का संदेश भेजें","ಸಹಾಯದ ಸಂದೇಶ ಕಳುಹಿಸಿ")}</button><div class="box">${tr("Your family will be alerted. You can also say “I need help” in Chat.","आपके परिवार को सूचना जाएगी। आप चैट में “मुझे मदद चाहिए” भी बोल सकते हैं।","ನಿಮ್ಮ ಕುಟುಂಬಕ್ಕೆ ಸೂಚನೆ ಹೋಗುತ್ತದೆ. ಚಾಟ್‌ನಲ್ಲಿ “ನನಗೆ ಸಹಾಯ ಬೇಕು” ಎಂದೂ ಹೇಳಬಹುದು.")}</div>`
+:sosS==="count"?`<div class="box">${tr("Sending alert in","संदेश भेजा जाएगा","ಸಂದೇಶ ಕಳುಹಿಸಲಾಗುತ್ತದೆ")}&nbsp;<b id="cd">${sosC}</b>&nbsp;s</div><button class="big b-grey" data-x="sosNo">${tr("Cancel","रद्द करें","ರದ್ದು")}</button>`
+:`<div class="box">${tr("Alert sent to your family. Stay calm. If it is urgent, also call 112.","आपके परिवार को सूचना भेज दी गई है। शांत रहें। ज़रूरी हो तो 112 पर भी कॉल करें।","ನಿಮ್ಮ ಕುಟುಂಬಕ್ಕೆ ಸೂಚನೆ ಕಳುಹಿಸಲಾಗಿದೆ. ಶಾಂತವಾಗಿರಿ. ತುರ್ತಾಗಿದ್ದರೆ 112 ಗೆ ಕೂಡ ಕರೆ ಮಾಡಿ.")}</div>`)},
+meds(){return H(S.meds.map((m,i)=>`<button class="rem" data-x="medGo" data-v="${i}">⏰ ${esc(m.n)} · ${esc(m.t)}</button>`).join("")+(medA>=0?`<div class="box">Time to take:&nbsp;<b>${esc(S.meds[medA].n)}</b></div><button class="big b-green" data-x="medOk">✓ I took it</button>`:`<div class="box">Tap a reminder to hear it.</div>`)+`<p class="note">Demo: if you don’t confirm within 15 seconds, family is alerted (a real app would wait minutes).</p>`)},
+family(){return H(S.msgs.map((m,i)=>`<div class="msg wise"><b>${esc(m.from)}</b><br>${esc(m.txt)}${m.img?`<br><img src="${m.img}" alt="">`:""}<br><button class="vbtn" data-x="play" data-v="${i}">▶ ${m.a?"Play voice message":"Read aloud"}</button></div>`).join("")||`<div class="box">No messages yet.</div>`)},
+mem(){return H(`<div class="box story">${esc(S.mem.length?S.mem[mi%S.mem.length]:"No memories yet.")}</div><button class="big b-green" data-x="memSay">${esc(L[lang].hear)}</button><button class="big b-blue" data-x="memNext">Next memory</button><p class="note">Only memories added by family are shown.</p>`)},
+routine(){return H(ri<R.length?`<div class="box">Step ${ri+1} of ${R.length}:<br><b>${R[ri]}</b></div><button class="big b-green" data-x="rDone">✓ Done, next</button><button class="big b-blue" data-x="rSay">${esc(L[lang].hear)}</button>`:`<div class="box">All done for today. Well done! 🌙</div><button class="big b-blue" data-x="rReset">Start again</button>`)},
+quiz(){if(qi>=Q.length)return H(`<div class="box">You got ${qs} of ${Q.length}. Well done! 🎉</div><button class="big b-blue" data-x="qReset">Play again</button>`);
+const q=Q[qi];return H(`<div class="box">${esc(q[0])}</div>`+(qf?`<div class="box">${esc(qf)}</div><button class="big b-green" data-x="qNext">Next</button>`:q[1].map((o,i)=>`<button class="big b-blue" data-x="qa" data-v="${i}">${esc(o)}</button>`).join("")))},
+diary(){return H(`<textarea id="dTxt" rows="4" class="dt" placeholder="Speak or type your thoughts"></textarea><button class="big b-blue" data-x="dMic">🎙 Speak</button><button class="big b-green" data-x="dSave">Save entry</button><div class="log">${S.diary.map(d=>`<div class="msg wise"><small>${esc(d.d)}</small><br>${esc(d.t)}</div>`).join("")||"No entries yet."}</div>`)},
+events(){return H(evList().map(([e,d])=>`<div class="rem">${esc(e.n)}<br><small>${d?d+" days to go":"Today! 🎉"}</small></div>`).join("")+`<button class="big b-blue" data-x="evSay">Read the next one aloud</button>`)},
+set(){const tg=(k,l)=>`<button class="rem ${S[k]?"sel":""}" data-x="tog" data-v="${k}">${S[k]?"✓ ":""}${l}</button>`;
+return H(`<input class="dt" id="sName" placeholder="Your name" value="${esc(S.name)}"><input class="dt" id="sInt" placeholder="Things you enjoy" value="${esc(S.interest)}">`+tg("xl","Large text")+tg("hc","High contrast")+tg("inact","Inactivity check (“Are you okay?”)")+`<select class="dt" id="sGr">${[15,30,60].map(g=>`<option ${g==S.grace?"selected":""} value="${g}">Missed check-in grace: ${g} min</option>`).join("")}</select><div class="note">Trusted contacts. Tap to allow or revoke family access:</div>`+S.contacts.map((c,i)=>`<button class="rem ${c.ok?"sel":""}" data-x="trust" data-v="${i}">${c.ok?"✓ Allowed":"✕ Revoked"}: ${esc(c.n)} (${esc(c.r)})</button>`).join(""))}
+};
+const _r=render;
+render=function(){
+if(!X[screen]){_r();post();return}
+$("screen").innerHTML=X[screen]();document.documentElement.lang=lang;setVoiceBtn();
+};
+function post(){
+const el=$("screen");
+if(screen==="home"){const m=el.querySelector(".menu");if(m){const b=f=>`<button class="big ${f[2]}" data-x="go" data-v="${f[0]}">${f[1]} ${esc(ttl(f[0]))}</button>`;m.insertAdjacentHTML("afterbegin",b(F[0]));m.insertAdjacentHTML("beforeend",F.slice(1).map(b).join(""))}const k=el.querySelector(".welcome-kicker");if(k&&S.name)k.textContent=S.name+" · "+k.textContent}
+if(screen==="stories"){MEL.splice(0,MEL.length,...TUNES[0]);el.querySelector(".box").insertAdjacentHTML("beforebegin",`<button class="big b-teal" data-x="tune" data-v="1">🙏 Devotional tune</button><button class="big b-purple" data-x="tune" data-v="2">🌙 Lullaby tune</button>`)}
+if(screen==="checkin")el.querySelector(".box").insertAdjacentHTML("afterend",`<button class="big b-teal" data-x="water">💧 I drank water (${S.water} today)</button>`+["Breakfast","Lunch","Dinner"].map(m=>`<button class="rem ${S.meals.includes(m)?"sel":""}" data-x="meal" data-v="${m}">${S.meals.includes(m)?"✓ ":""}I had ${m.toLowerCase()}</button>`).join(""));
+}
+function startSOS(){stopAll();screen="sos";sosS="count";sosC=5;clearInterval(sosI);render();speak(tr("Sending a help alert in five seconds. Tap cancel to stop.","पाँच सेकंड में मदद का संदेश जाएगा। रोकने के लिए रद्द दबाएँ।","ಐದು ಸೆಕೆಂಡಿನಲ್ಲಿ ಸಹಾಯದ ಸಂದೇಶ ಹೋಗುತ್ತದೆ. ನಿಲ್ಲಿಸಲು ರದ್ದು ಒತ್ತಿ."));
+sosI=setInterval(()=>{sosC--;const c=$("cd");if(c)c.textContent=sosC;if(sosC<=0){clearInterval(sosI);sosS="sent";alertFamily("🚨 SOS help request"+(S.name?" from "+S.name:"")+", location shared");if(screen==="sos")render();speak(tr("Your family has been told.","आपके परिवार को बता दिया गया है।","ನಿಮ್ಮ ಕುಟುಂಬಕ್ಕೆ ತಿಳಿಸಲಾಗಿದೆ."),{queue:true})}},1000)}
+const _cr=companionReply;
+companionReply=function(x,t){const s=x.toLowerCase();
+if(/need help|help me|मदद|बचाओ|ಸಹಾಯ/.test(s)){setTimeout(startSOS,2500);return tr("I'm alerting your family now. You can cancel on the next screen.","मैं अभी आपके परिवार को सूचित कर रहा हूँ। अगली स्क्रीन पर रद्द कर सकते हैं।","ನಾನು ಈಗ ನಿಮ್ಮ ಕುಟುಂಬಕ್ಕೆ ತಿಳಿಸುತ್ತಿದ್ದೇನೆ. ಮುಂದಿನ ಪರದೆಯಲ್ಲಿ ರದ್ದು ಮಾಡಬಹುದು.")}
+if(/joke|funny|laugh|चुटकुला|हँस|ಜೋಕ್|ನಗು/.test(s))return JOKE;
+const r=_cr(x,t);return S.interest&&r===_cr("zzz",t)?r+" "+tr(`Shall we talk about ${S.interest}?`,`क्या हम ${S.interest} के बारे में बात करें?`,`${S.interest} ಬಗ್ಗೆ ಮಾತನಾಡೋಣವೇ?`):r};
+const A={
+go(v){stopAll();screen=v;if(sosS==="sent")sosS="idle";render();speak(ttl(v))},
+sosGo(){startSOS()},sosNo(){clearInterval(sosI);sosS="idle";log("info","SOS cancelled by the user");render()},
+medGo(v){medA=+v;const m=S.meds[medA];render();speak("Time to take your "+m.n+". Please tap, I took it.");clearTimeout(medT);medT=setTimeout(()=>{if(medA>=0){alertFamily("⚠ Not confirmed: "+m.n);medA=-1;if(screen==="meds")render()}},15000)},
+medOk(){clearTimeout(medT);log("ok","Confirmed: "+S.meds[medA].n);medA=-1;render();speak("Thank you. Well done.")},
+play(v){const m=S.msgs[v];if(m.a){try{new Audio(m.a).play()}catch(e){}}else speak(m.from+" says: "+m.txt)},
+memSay(){if(S.mem.length)speak(S.mem[mi%S.mem.length])},memNext(){mi++;render();A.memSay()},
+rSay(){speak(R[ri])},rDone(){log("ok","Routine done: "+R[ri]);ri++;render();speak(ri<R.length?R[ri]:"All done for today. Well done!")},rReset(){ri=0;render();speak(R[0])},
+qa(v){const q=Q[qi],ok=+v===q[2];if(ok)qs++;qf=ok?"Correct! 🎉":"Nice try. The answer is "+q[1][q[2]]+".";render();speak(qf)},
+qNext(){qi++;qf="";render();if(qi>=Q.length){log("ok","Memory game: "+qs+"/"+Q.length);speak("You got "+qs+" of "+Q.length)}else speak(Q[qi][0])},
+qReset(){qi=0;qs=0;qf="";render()},
+dMic(){const SR=window.SpeechRecognition||window.webkitSpeechRecognition,t=$("dTxt");if(!SR){t.placeholder=L[lang].noMic;return}try{const r=new SR();r.lang=L[lang].tts;r.onresult=e=>{t.value=(t.value+" "+e.results[0][0].transcript).trim()};r.start()}catch(e){}},
+dSave(){const v=$("dTxt").value.trim();if(!v)return;S.diary.unshift({d:new Date().toLocaleString([],{dateStyle:"medium",timeStyle:"short"}),t:v});save();log("info","Added a voice diary entry");render()},
+evSay(){const[e,d]=evList()[0]||[];if(e)speak(e.n+(d?" is in "+d+" days":" is today"))},
+tog(k){S[k]=!S[k];save();applyA();if(k==="inact")inactReset();render()},
+trust(i){const c=S.contacts[i];c.ok=!c.ok;save();log("info",c.n+(c.ok?" was given access":"'s access was revoked"));render()},
+tune(v,b){stopMusic();MEL.splice(0,MEL.length,...TUNES[v]);speak(b.textContent.trim(),{onend:playMusic})},
+water(){S.water++;log("ok","Drank water ("+S.water+" today)");render();speak("Well done")},
+meal(v){const i=S.meals.indexOf(v);if(i<0){S.meals.push(v);log("ok",v+" eaten")}else S.meals.splice(i,1);save();render()},
+okYes(){clearTimeout(iT2);const o=$("okOv");if(o)o.remove();log("ok","Confirmed they're okay after an inactivity check");inactReset()},
+missCI(){alertFamily("No check-in received within "+S.grace+" min of the 9:00 AM check-in")},
+async fRec(v,b){if(mr&&mr.state==="recording"){mr.stop();return}try{const s=await navigator.mediaDevices.getUserMedia({audio:true});mr=new MediaRecorder(s);chunks=[];mr.ondataavailable=e=>chunks.push(e.data);mr.onstop=()=>{recUrl=URL.createObjectURL(new Blob(chunks,{type:mr.mimeType}));s.getTracks().forEach(t=>t.stop());b.textContent="🎙 Voice note ready (record again)"};mr.start();b.textContent="⏹ Stop recording"}catch(e){$("fNote").textContent="Microphone not available here. Use localhost or https and allow access."}},
+fSend(){const c=S.contacts[+$("fFrom").value],n=$("fNote"),t=$("fTxt").value.trim(),im=$("fImg").files[0];
+if(!c.ok){n.textContent=c.n+" no longer has access. Message blocked.";return}
+if(!t&&!recUrl&&!im){n.textContent="Write a message, record a voice note or add a photo.";return}
+S.msgs.unshift({from:c.n,txt:t||(recUrl?"Voice message":"Photo"),a:recUrl,img:im?URL.createObjectURL(im):null});
+recUrl=null;$("fTxt").value="";$("fImg").value="";$("fRec").textContent="🎙 Record voice note";n.textContent="Sent to Wise ✓";log("msg",c.n+" sent a message");
+if(screen==="family")render();speak("New message from "+c.n)},
+fMem(){const v=$("fMemT").value.trim();if(!v)return;S.mem.push(v);$("fMemT").value="";log("info","Family added a memory")},
+fEv(){const n=$("fEvN").value.trim(),d=$("fEvD").value;if(!n||!d)return;const p=d.split("-");S.ev.push({n,m:+p[1],d:+p[2]});$("fEvN").value="";log("info","Family added event: "+n)}
+};
+document.addEventListener("click",e=>{
+const m=e.target.closest("[data-mood]");if(m){log("mood","Check-in: feeling "+L.en.moods[+m.dataset.mood][0].toLowerCase());S.ci=Date.now();save()}
+const b=e.target.closest("[data-x]");if(b&&A[b.dataset.x])A[b.dataset.x](b.dataset.v,b)});
+document.addEventListener("change",e=>{const i=e.target.id;if(i==="sName")S.name=e.target.value.trim();else if(i==="sInt")S.interest=e.target.value.trim();else if(i==="sGr"){S.grace=+e.target.value;famRender()}else return;save()});
+function applyA(){const p=document.querySelector(".phone");p.classList.toggle("xl",!!S.xl);p.classList.toggle("hc",!!S.hc)}
+function inactReset(){clearTimeout(iT);if(S.inact)iT=setTimeout(askOk,20000)}
+function askOk(){if($("okOv"))return;document.querySelector(".phone").insertAdjacentHTML("beforeend",`<div id="okOv"><h3>Are you okay?</h3><button class="big b-green" data-x="okYes">I’m okay</button></div>`);speak("Are you okay? Please tap, I'm okay.");iT2=setTimeout(()=>{alertFamily("⚠ No reply to the “Are you okay?” check");const o=$("okOv");if(o)o.remove()},10000)}
+["click","keydown","touchstart"].forEach(v=>document.addEventListener(v,()=>{if(!$("okOv"))inactReset()}));
+function famRender(){const f=$("fLog");if(!f)return;
+const ok=S.log.filter(l=>l.k==="ok").length,al=S.log.filter(l=>l.al).length;
+$("fStat").innerHTML=`<span class="pill">✓ ${ok} confirmations</span><span class="pill">🔔 ${al} alerts</span><span class="pill">💧 ${S.water} glasses</span><span class="pill">Check-in: ${S.ci?new Date(S.ci).toLocaleTimeString([],{hour:"2-digit",minute:"2-digit"}):"not yet today"} · grace ${S.grace} min</span>`;
+f.innerHTML=S.log.map(l=>`<div class="${l.al?"al":""}">${esc(l.at)} · ${esc(l.t)}</div>`).join("")||"<div>No activity yet. Try the phone above.</div>";
+$("fCon").innerHTML=S.contacts.map(c=>`<div>${c.ok?"✅":"⛔"} ${esc(c.n)} (${esc(c.r)}): ${c.ok?"has access":"access revoked"}</div>`).join("");
+const sel=$("fFrom").value;$("fFrom").innerHTML=S.contacts.map((c,i)=>`<option value="${i}">${esc(c.n)} (${esc(c.r)})${c.ok?"":" – revoked"}</option>`).join("");if(sel)$("fFrom").value=sel}
+applyA();famRender();inactReset();render();
+})();
+</script>
+</body>
+</html>
