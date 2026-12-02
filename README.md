@@ -1,87 +1,86 @@
 # Voice for the Wise
 
-> A friendly voice companion for older adults: warm conversation, gentle check-ins, stories, music and everyday reminders, all through simple voice interaction.
+> A friendly, voice-first companion prototype for older adults, with warm conversation, stories, music, reminders, daily check-ins, and family connection features.
 
-**SDG 3: Good Health and Well-Being** · Atria Institute of Technology, Bengaluru
+**SDG 3: Good Health and Well-Being** · Atria Institute of Technology, Bengaluru  
 **Faculty guide:** A Vijay Swaroop (Computer Science Engineering)
 
 ![Market Detective Challenge: product survey poster](assets/market-detective-challenge.png)
 
 ## The problem
 
-Many elderly people, especially those living in old age homes, feel lonely, bored and emotionally neglected because they don't always have someone to talk to or easy access to entertainment. Smartphones and mainstream voice assistants are too complicated for them (small text, fast voices, language and accent issues, fear of making mistakes), so they end up depending on caretakers even for simple activities.
+Many older adults, especially those living in care homes, can feel lonely or bored when conversation and entertainment are hard to access. Mainstream smartphones and voice assistants can be difficult to use because of small text, fast voices, unfamiliar menus, and limited regional-language support.
 
-## Our solution
+## The app
 
-**Wise** is a simple, voice-first companion that:
+**Voice for the Wise** is the main project: a warm, accessible browser companion designed around a cream-and-sage visual style, large controls, and spoken prompts. The interactive web demo brings the core experience and supporting family features together in one place.
 
-- talks to elderly users in a friendly, comforting tone
-- offers entertainment (music and short stories)
-- gives emotional support through daily check-ins
-- reads out reminders (medicine, water, calling family)
-- works in **English, Hindi and Kannada**
-- uses large text and large buttons, and every button speaks its name aloud
+### Companion features
 
-This helps elderly people feel less lonely, more independent and mentally engaged, and eases the workload on caregivers.
+- **Chat with Wise:** speak or type and receive simple sample replies in English, Hindi, or Kannada.
+- **Talk:** hear a friendly spoken response with one tap.
+- **Reminders:** select everyday prompts such as taking medicine, drinking water, or calling family, then hear them aloud.
+- **Music and stories:** play original sample tunes, hear a short story, and stop playback.
+- **Daily check-in:** choose a mood and receive a kind, non-medical response.
+- **Daily routine:** follow a simple sequence of activities and mark progress.
+- **Memory game:** answer familiar, gentle questions and replay the game.
+- **Voice diary:** dictate or type a private sample entry.
+- **Events and memories:** revisit family-added memories and upcoming birthdays or festivals.
+- **Accessibility settings:** adjust text size and contrast, and try an inactivity check demonstration.
+- **Family view:** review demo activity and check-ins, manage trusted-contact access in the prototype, and send a sample text, photo, or recorded voice note to Wise.
+- **Help flow:** practice an SOS countdown and cancellation flow.
 
-## Core MVP
-
-1. Simple voice interaction, with no typing or app navigation needed
-2. Emotional companion responses (comforting, encouraging, friendly)
-3. Basic entertainment by voice: songs and short stories
-
-Features such as health tracking, caregiver dashboards, mood analytics, news and smart-home integration were deliberately cut from the MVP, because the main value is reducing loneliness through conversation and basic entertainment.
-
-## What's in this repo
-
-| Folder | What it contains |
-|---|---|
-| [`web-demo/`](web-demo/) | Working web demo of Wise (single HTML page, no install needed) |
-| `web-demo/` | The current interactive browser prototype |
-| [`docs/`](docs/) | Reports, product survey, presentation and one-pager |
-| [`assets/`](assets/) | Images used in this README |
+Language and spoken-output controls are available in the demo. Browser speech recognition and installed voices vary by device. Hindi and Kannada copy is an early draft and should be reviewed by native speakers.
 
 ## Try the web demo
 
-1. Download or clone this repo.
-2. Open `web-demo/index.html` in **Chrome or Edge**.
-3. For voice input (microphone), serve it from localhost, for example with the *Live Server* extension in VS Code, then allow microphone access.
+1. Clone or download this repository.
+2. Open [`web-demo/index.html`](web-demo/index.html) in Chrome or Edge.
+3. For microphone features, serve the page from localhost (for example, with VS Code Live Server) and allow microphone access.
 
-The demo includes **Chat**, **Talk**, **Reminders**, **Music & Stories**, **Daily check-in**, and a **Family view**. It also includes additional prototype screens for emergency help, medicines, family messages, memories, daily routine, a memory game, voice diary, events, and accessibility settings. Language and spoken prompts can be changed from the phone's top bar.
+The browser demo uses HTML, CSS, and JavaScript. Chat replies are sample, rule-based responses, not generative AI. The interface can fall back to simple local replies when the optional API is unavailable.
 
-> This is a student demo. Replies are simple samples and do not replace help from family, caregivers or health professionals. Hindi and Kannada text is a first draft and should be checked by a native speaker.
+## Demo data, privacy, and safety
 
-## Product survey (market research)
+This is a student prototype. Family view, trusted contacts, alerts, SOS, and inactivity checks are demonstrations; they do not contact real people, call emergency services, or share a user's location. Data is stored in the browser on the device and is not synced to a service. Voice input depends on browser permissions and may use speech services provided by the browser.
 
-We studied 10 existing products to see what works and what doesn't. Full details are in [`docs/product-survey/`](docs/product-survey/).
+Wise is not a medical device or emergency service and does not replace support from family, caregivers, or health professionals. In an emergency, use the local emergency number or ask someone nearby for help.
 
-| Worked well | Why it fell short for our users |
+## Repository contents
+
+| Folder | Contents |
 |---|---|
-| Lively Mobile Plus, CarePredict Tempo, Paro Therapeutic Robot, MedMinder, Intuition Robotics ElliQ | Emergency-only, wearable-only, no practical help, or expensive |
+| [`web-demo/`](web-demo/) | Interactive browser prototype |
+| [`docs/`](docs/) | Project reports, product survey, presentation, and one-pager |
+| [`assets/`](assets/) | Images used in project materials |
 
-| Failed or less effective | Why it failed |
+## Product survey
+
+The team reviewed 10 products and approaches. Full details are in [`docs/product-survey/`](docs/product-survey/).
+
+| What worked | Where existing options fell short |
 |---|---|
-| Old IVR calling systems, complicated smart-home systems, early rule-based chatbots, expensive companion robots, English-only voice assistants | Confusing menus, no emotional connection, boring or robotic replies, high cost, no regional language support |
+| Lively Mobile Plus, CarePredict Tempo, Paro Therapeutic Robot, MedMinder, Intuition Robotics ElliQ | Emergency-only or wearable-only experiences, limited everyday help, or high cost |
+| Simple voice interaction and familiar prompts | Confusing menus, robotic replies, limited regional-language support, or little emotional connection |
 
-**Key takeaways:** keep it simple, emotion connects people, easy voice interaction is the key, and technology should make life easier.
+**Key takeaways:** keep the experience simple, make conversation feel warm, support easy voice interaction, and use technology to make everyday life easier.
 
-## Tech approach
+## Technology
 
-- **Built so far:** an interactive browser prototype with voice interaction, reminders, stories, check-ins, family-view demonstrations and accessibility settings
-- **Planned approach:** voice-first AI companion using speech recognition + text-to-speech, deployed on a tablet or smart speaker
-- **Web demo uses:** plain HTML, CSS and JavaScript, with the browser's built-in speech features
+- **Web demo:** HTML, CSS, and JavaScript, using browser speech recognition, speech synthesis, and audio features where available.
+- **Optional chat API:** the project includes a small Python API for rule-based sample replies. The prototype does not connect to an AI provider.
+- **Future direction:** continue refining the voice-first companion for accessible devices such as a tablet or smart speaker.
 
 ## Roadmap
 
-- [x] Problem validation with residents of an old age home
-- [x] Product survey and competitor analysis
-- [x] Four-screen app prototype and working web demo
-- [ ] Refine the unified app experience and test each screen
-- [ ] Let people talk to Wise by voice, not only taps
-- [ ] Add more languages, checked by native speakers
-- [ ] Test with real users and improve
-
-**Version 2 ideas:** multilingual expansion, better emotion detection, caregiver dashboard, personalised memory features, offline voice capability.
+- [x] Validate the problem and complete product research
+- [x] Build an interactive voice companion web demo
+- [x] Add English, Hindi, and Kannada sample conversation flows
+- [x] Add check-ins, reminders, stories, music, routine, and family-view demonstrations
+- [ ] Review Hindi and Kannada wording with native speakers
+- [ ] Test usability with older adults and caregivers
+- [ ] Improve browser and device support for speech features
+- [ ] Explore a wearable only as a secondary backup idea to the app
 
 ## Team
 
