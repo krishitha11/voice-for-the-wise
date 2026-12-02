@@ -170,44 +170,100 @@ footer{border-top:1px solid var(--border);margin-top:48px}
 }
 :root[data-theme="dark"] #try{background:rgba(29,41,39,.82)}
 
+
+:root{--bg:#f6f4ed;--surface:#fffdf8;--text:#29382f;--muted:#718078;--primary:#55765f;--primary-text:#fffdf8;--green:#52745c;--red:#b85d50;--grey:#60716a;--soft:#eaf0e6;--border:#e0e6dc;--sun:#e6c486;--shadow-soft:0 16px 42px rgba(43,65,48,.08);--radius-card:24px}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#f6f4ed;--surface:#fffdf8;--text:#29382f;--muted:#718078;--primary:#55765f;--primary-text:#fffdf8;--green:#52745c;--red:#b85d50;--grey:#60716a;--soft:#eaf0e6;--border:#e0e6dc}}
+:root[data-theme="dark"]{--bg:#f6f4ed;--surface:#fffdf8;--text:#29382f;--muted:#718078;--primary:#55765f;--primary-text:#fffdf8;--green:#52745c;--red:#b85d50;--grey:#60716a;--soft:#eaf0e6;--border:#e0e6dc}
+body{background:radial-gradient(ellipse at 4% 8%,rgba(224,195,143,.16),transparent 25rem),var(--bg);color:var(--text)}
+header{background:rgba(255,253,248,.92);border-bottom:1px solid var(--border);box-shadow:0 5px 20px rgba(43,65,48,.035)}
+.bar{max-width:1440px;padding:14px clamp(16px,3vw,40px)}
+.logo{font-family:Georgia,"Times New Roman",serif;font-size:1.6rem;color:var(--text)}.logo:before{background:var(--soft);color:var(--primary);border-radius:14px;box-shadow:none}
+nav a{margin-left:20px;color:var(--muted);font-size:.92rem}nav a:hover{color:var(--primary)}
+main.app-main{max-width:1440px;padding:28px clamp(16px,3vw,40px) 56px}
+#try.app-section{margin:0;padding:0;border:0;background:transparent;box-shadow:none}
+.app-intro{display:flex;align-items:end;justify-content:space-between;gap:24px;margin:0 0 24px;padding:4px 2px}
+.app-intro .eyebrow{display:inline-block;margin:0 0 8px;padding:6px 11px;border-radius:999px;background:var(--soft);color:var(--primary);font-size:.76rem;font-weight:800;letter-spacing:.1em}
+.app-intro h1{margin:0;font-family:Georgia,"Times New Roman",serif;font-size:clamp(2rem,4vw,3.15rem);line-height:1.08;letter-spacing:-.04em;font-weight:600}
+.app-intro p{max-width:610px;margin:8px 0 0;color:var(--muted);font-size:1rem}
+.workspace-grid{display:grid;grid-template-columns:220px minmax(0,1fr);gap:22px;align-items:start}
+.app-sidebar{position:sticky;top:86px;display:grid;gap:6px;padding:16px 12px;border:1px solid var(--border);border-radius:24px;background:rgba(255,253,248,.82);box-shadow:0 12px 30px rgba(43,65,48,.04)}
+.sidebar-label{margin:8px 10px 2px;color:#89958e;font-size:.69rem;font-weight:800;letter-spacing:.12em}
+.app-link{display:flex;align-items:center;gap:11px;width:100%;min-height:43px;padding:9px 11px;border:0;border-radius:13px;background:transparent;color:var(--muted);font:inherit;font-size:.9rem;font-weight:650;text-align:left;cursor:pointer;transition:background .16s,color .16s,transform .16s}
+.app-link:hover,.app-link[aria-current="page"]{background:var(--soft);color:var(--primary)}
+.app-link .nav-ico{display:grid;place-items:center;width:26px;height:26px;border-radius:9px;background:#f1f3eb;color:var(--primary);font-size:1rem;flex:none}
+.demo-wrap{display:grid;grid-template-columns:minmax(0,1fr) 255px;gap:20px;align-items:start;justify-content:stretch}
+.phone{width:100%;max-width:none;border:1px solid var(--border);border-radius:26px;background:var(--surface);overflow:hidden;box-shadow:var(--shadow-soft)}
+.phone-top{min-height:64px;padding:12px 18px;background:var(--surface);color:var(--text);border-bottom:1px solid var(--border)}
+.phone-top>span{font-family:Georgia,"Times New Roman",serif;font-size:1.15rem}
+.vbtn{border:1px solid var(--border);border-radius:12px;padding:8px 11px;background:var(--soft);color:var(--primary)}
+.phone-top select{border:1px solid var(--border);border-radius:11px;padding:8px 10px;background:var(--surface);color:var(--text)}
+#screen{min-height:590px;padding:clamp(18px,3vw,30px);gap:18px}
+#screen h3{font-family:Georgia,"Times New Roman",serif;font-size:clamp(1.55rem,2.5vw,2rem);font-weight:600;letter-spacing:-.035em;text-align:left;margin:2px 0}
+.welcome-card{padding:22px;border:1px solid #e8e4d7;border-radius:20px;background:linear-gradient(120deg,#f4eee0,#f4f5ed 75%,#ebf0e8);box-shadow:0 8px 20px rgba(75,91,65,.04)}
+.welcome-card:after{right:20px;top:10px;color:#b99c67;font-size:2.5rem;opacity:.65}
+.welcome-card .welcome-kicker{color:#738576;font-size:.72rem;letter-spacing:.12em}
+.welcome-card h4{max-width:520px;font-size:clamp(1.35rem,2vw,1.8rem);color:var(--text)}
+.welcome-card p:last-child{max-width:520px;color:var(--muted)}
+.menu{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.menu .big{display:flex;align-items:center;min-height:70px;padding:14px 16px;border:1px solid var(--border);border-radius:17px;background:var(--surface)!important;color:var(--text)!important;box-shadow:0 5px 16px rgba(43,65,48,.045);font-size:1rem;text-align:left}
+.menu .big:before{width:36px;height:36px;margin-right:12px;border-radius:12px;background:var(--soft);color:var(--primary);font-size:1.1rem}
+.big{border-radius:15px;font-size:1.12rem;padding:15px 16px;box-shadow:0 5px 14px rgba(43,65,48,.07)}
+.b-blue,.b-teal{background:#6b8792}.b-green{background:#55765f}.b-purple{background:#788575}.b-grey{background:#738078}.b-red{background:#b85d50}
+.box{background:var(--soft);border:1px solid var(--border);border-radius:16px;color:var(--text);font-size:1.12rem;min-height:100px}
+.rem{border:1px solid var(--border);border-radius:15px;background:var(--surface);font-size:1.08rem}.rem.sel{border-color:var(--primary);background:var(--soft)}
+.log{background:#f5f5ef;border:1px solid var(--border);border-radius:16px}.msg{font-size:1.05rem}.msg.me{background:var(--primary)}
+.inrow input{font-size:1.05rem;border:1px solid var(--border);border-radius:14px}.status{font-size:.9rem}
+.side{max-width:none;padding:21px;border:1px solid var(--border);border-radius:22px;background:var(--surface);box-shadow:0 10px 28px rgba(43,65,48,.045)}.side h3{font-size:1.3rem}
+.side ul{padding-left:18px;font-size:.9rem;line-height:1.65}.note{border:1px solid var(--border);border-radius:14px;background:#f6f5ef}
+section#family,section#features,section#about{margin-top:56px}
+section#family h2,section#features h2,section#about h2{font-family:Georgia,"Times New Roman",serif;font-weight:600;letter-spacing:-.035em}
+section#family .card,section#features .card,section#about .card{border-radius:20px;box-shadow:0 8px 24px rgba(43,65,48,.045)}
+.fm input,.fm select,.fm textarea,.dt{border:1px solid var(--border);border-radius:12px}.fm button{border-radius:11px}
+footer{margin-top:40px;border-top:1px solid var(--border)}
+@media(max-width:1050px){.workspace-grid{grid-template-columns:1fr}.app-sidebar{position:static;display:flex;gap:6px;overflow-x:auto;white-space:nowrap;padding:10px}.sidebar-label{display:none}.app-link{width:auto;flex:none}.demo-wrap{grid-template-columns:minmax(0,1fr) 240px}}
+@media(max-width:760px){main.app-main{padding-top:18px}.app-intro{align-items:start;display:block;margin-bottom:16px}.demo-wrap{grid-template-columns:1fr}.side{max-width:none}.phone{border-radius:21px}#screen{min-height:0}.menu{grid-template-columns:1fr 1fr}}
+@media(max-width:520px){.bar{flex-direction:row;align-items:center;padding:11px 14px}nav a{margin-left:9px;font-size:.82rem}.logo{font-size:1.3rem}.app-link{min-height:40px;padding:8px 9px;font-size:.82rem}.app-link .nav-ico{width:23px;height:23px}.menu{grid-template-columns:1fr}.menu .big{min-height:60px}}
+
 </style>
 </head>
 <body>
-<header><div class="bar"><span class="logo">Wise</span><nav><a href="#try">Try it</a><a href="#family">Family view</a><a href="#features">Features</a><a href="#about">About</a></nav></div></header>
-<main>
-  <div class="hero">
-    <p class="eyebrow">WISE · YOUR VOICE COMPANION</p>
-    <h1>A friendly voice companion for older adults</h1>
-    <p>Wise helps older adults feel connected through warm conversation, gentle check-ins, stories, music and everyday reminders. Large buttons and spoken prompts make it simple to use, with English, Hindi and Kannada options.</p>
-    <a class="cta" href="#try">Try Wise</a>
-  </div>
-
-  <section id="try">
-    <h2>Try Wise</h2>
-    <p class="sub">Try conversation, reminders, stories, music and a daily check-in. Change language inside the phone and turn spoken prompts on or off at the top.</p>
-    <div class="demo-wrap">
-      <div class="phone">
-        <div class="phone-top"><span>Wise</span><button id="voiceBtn" class="vbtn" type="button"></button>
-          <select id="lang" aria-label="Language">
-            <option value="en">English</option>
-            <option value="hi">हिन्दी</option>
-            <option value="kn">ಕನ್ನಡ</option>
-          </select>
+<header><div class="bar"><span class="logo">Wise</span><nav><a href="#try">App</a><a href="#family">Family</a><a href="#features">Features</a></nav></div></header>
+<main class="app-main">
+  <section id="try" class="app-section">
+    <div class="app-intro"><div><p class="eyebrow">VOICE FOR THE WISE</p><h1>Your day, at your pace.</h1><p>Conversation, reminders, stories, and familiar moments—all in one calm place.</p></div></div>
+    <div class="workspace-grid">
+      <aside class="app-sidebar" aria-label="App navigation">
+        <p class="sidebar-label">YOUR SPACE</p>
+        <button class="app-link" data-act="home" data-app-nav="home"><span class="nav-ico">⌂</span><span class="nav-text">Home</span></button>
+        <p class="sidebar-label">COMPANION</p>
+        <button class="app-link" data-x="go" data-v="chat" data-app-nav="chat"><span class="nav-ico">☏</span><span class="nav-text">Chat with Wise</span></button>
+        <button class="app-link" data-x="go" data-v="talk" data-app-nav="talk"><span class="nav-ico">♡</span><span class="nav-text">Talk</span></button>
+        <button class="app-link" data-x="go" data-v="rem" data-app-nav="rem"><span class="nav-ico">◷</span><span class="nav-text">Reminders</span></button>
+        <button class="app-link" data-x="go" data-v="stories" data-app-nav="stories"><span class="nav-ico">♫</span><span class="nav-text">Stories &amp; music</span></button>
+        <button class="app-link" data-x="go" data-v="checkin" data-app-nav="checkin"><span class="nav-ico">☀</span><span class="nav-text">Check-in</span></button>
+        <p class="sidebar-label">DAILY LIFE</p>
+        <button class="app-link" data-x="go" data-v="routine" data-app-nav="routine"><span class="nav-ico">🌅</span><span class="nav-text">My day</span></button>
+        <button class="app-link" data-x="go" data-v="meds" data-app-nav="meds"><span class="nav-ico">💊</span><span class="nav-text">Medicines</span></button>
+        <button class="app-link" data-x="go" data-v="mem" data-app-nav="mem"><span class="nav-ico">📖</span><span class="nav-text">Memories</span></button>
+        <button class="app-link" data-x="go" data-v="quiz" data-app-nav="quiz"><span class="nav-ico">🧩</span><span class="nav-text">Memory game</span></button>
+        <button class="app-link" data-x="go" data-v="diary" data-app-nav="diary"><span class="nav-ico">🎙</span><span class="nav-text">Voice diary</span></button>
+        <button class="app-link" data-x="go" data-v="events" data-app-nav="events"><span class="nav-ico">🎂</span><span class="nav-text">Events</span></button>
+        <p class="sidebar-label">CONNECTION &amp; CARE</p>
+        <button class="app-link" data-x="go" data-v="family" data-app-nav="family"><span class="nav-ico">💌</span><span class="nav-text">Family messages</span></button>
+        <button class="app-link" data-x="go" data-v="sos" data-app-nav="sos"><span class="nav-ico">♡</span><span class="nav-text">Help</span></button>
+        <button class="app-link" data-x="go" data-v="set" data-app-nav="set"><span class="nav-ico">⚙</span><span class="nav-text">Settings</span></button>
+      </aside>
+      <div class="demo-wrap">
+        <div class="phone">
+          <div class="phone-top"><span>Wise</span><button id="voiceBtn" class="vbtn" type="button"></button>
+            <select id="lang" aria-label="Language"><option value="en">English</option><option value="hi">हिन्दी</option><option value="kn">ಕನ್ನಡ</option></select>
+          </div>
+          <div id="screen"></div>
         </div>
-        <div id="screen"></div>
-      </div>
-      <div class="side">
-        <h3>How it works</h3>
-        <ul>
-          <li>This is a student demo. Chat uses simple sample replies and does not replace help from family, caregivers or health professionals.</li>
-          <li>Voice uses your browser's speech features. Available voices and microphone support depend on your device and browser.</li>
-          <li>Hindi and Kannada text is a first draft and should be checked by a native speaker.</li>
-        </ul>
-        <p class="note" id="voiceNote"></p>
+        <div class="side"><h3>A little company, whenever you need it</h3><p class="sub">Choose the moment that feels right. Wise can share a story, help you find a reminder, or simply keep you company.</p><p class="note">Your choices stay in this browser. Voice and microphone features depend on your device and browser.</p><a class="cta" href="#family">Family view</a></div>
       </div>
     </div>
   </section>
-
   <section id="family">
     <h2>Family view</h2>
     <p class="sub">What a family member would see and do. It updates live from the phone above. Demo data, stored only in this browser.</p>
@@ -277,6 +333,8 @@ const L = {
 let chat=[], busy=false, rec=null, usedFallback=true;
 let lang="en", screen="home", reply=null, selRem=-1, storyShown=false, mood=null;
 try{ const s=localStorage.getItem("wise-lang"); if(s && L[s]) lang=s; }catch(e){}
+const APP_NAV={en:{home:"Home",chat:"Chat with Wise",talk:"Talk",rem:"Reminders",stories:"Stories & music",checkin:"Check-in",routine:"My day",meds:"Medicines",mem:"Memories",quiz:"Memory game",diary:"Voice diary",events:"Events",family:"Family messages",sos:"Help",set:"Settings"},hi:{home:"होम",chat:"वाइज़ से चैट",talk:"बात करें",rem:"रिमाइंडर",stories:"संगीत और कहानियाँ",checkin:"हाल-चाल",routine:"मेरा दिन",meds:"दवाइयाँ",mem:"मेरी यादें",quiz:"याद का खेल",diary:"आवाज़ डायरी",events:"जन्मदिन और त्योहार",family:"परिवार के संदेश",sos:"मदद – आपातकाल",set:"सेटिंग और गोपनीयता"},kn:{home:"ಮುಖಪುಟ",chat:"ವೈಸ್ ಜೊತೆ ಚಾಟ್",talk:"ಮಾತು",rem:"ಜ್ಞಾಪನೆಗಳು",stories:"ಸಂಗೀತ ಮತ್ತು ಕಥೆಗಳು",checkin:"ಹೇಗಿದ್ದೀರಿ",routine:"ನನ್ನ ದಿನ",meds:"ಔಷಧಿಗಳು",mem:"ನನ್ನ ನೆನಪುಗಳು",quiz:"ನೆನಪಿನ ಆಟ",diary:"ಧ್ವನಿ ಡೈರಿ",events:"ಹುಟ್ಟುಹಬ್ಬ ಮತ್ತು ಹಬ್ಬಗಳು",family:"ಕುಟುಂಬದ ಸಂದೇಶ",sos:"ಸಹಾಯ – ತುರ್ತು",set:"ಸೆಟ್ಟಿಂಗ್ ಮತ್ತು ಗೌಪ್ಯತೆ"}};
+function updateAppNav(){const t=APP_NAV[lang]||APP_NAV.en;document.querySelectorAll("[data-app-nav]").forEach(b=>{const k=b.dataset.appNav,label=b.querySelector(".nav-text");if(label)label.textContent=t[k]||k;const active=(screen==="home"&&k==="home")||screen===k;if(active)b.setAttribute("aria-current","page");else b.removeAttribute("aria-current")})}
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 
@@ -341,6 +399,7 @@ function stopAll(){ try{rec&&rec.abort()}catch(e){} stopMusic(); try{speechSynth
 /* screens */
 function homeBtn(){ return `<button class="big b-grey" data-act="home">${esc(L[lang].home)}</button>`; }
 function render(){
+  updateAppNav();
   const t=L[lang], el=$("screen"); let h="";
   if(screen==="home"){
     h=`<h3>Wise</h3><div class="welcome-card"><p class="welcome-kicker">${esc(t.homeKicker)}</p><h4>${esc(t.homeWelcome)}</h4><p>${esc(t.homePrompt)}</p></div><div class="menu">
@@ -524,7 +583,7 @@ $("screen").innerHTML=X[screen]();document.documentElement.lang=lang;setVoiceBtn
 };
 function post(){
 const el=$("screen");
-if(screen==="home"){const m=el.querySelector(".menu");if(m){const b=f=>`<button class="big ${f[2]}" data-x="go" data-v="${f[0]}">${f[1]} ${esc(ttl(f[0]))}</button>`;m.insertAdjacentHTML("afterbegin",b(F[0]));m.insertAdjacentHTML("beforeend",F.slice(1).map(b).join(""))}const k=el.querySelector(".welcome-kicker");if(k&&S.name)k.textContent=S.name+" · "+k.textContent}
+if(screen==="home"){const k=el.querySelector(".welcome-kicker");if(k&&S.name)k.textContent=S.name+" · "+k.textContent}
 if(screen==="stories"){MEL.splice(0,MEL.length,...TUNES[0]);el.querySelector(".box").insertAdjacentHTML("beforebegin",`<button class="big b-teal" data-x="tune" data-v="1">🙏 Devotional tune</button><button class="big b-purple" data-x="tune" data-v="2">🌙 Lullaby tune</button>`)}
 if(screen==="checkin")el.querySelector(".box").insertAdjacentHTML("afterend",`<button class="big b-teal" data-x="water">💧 I drank water (${S.water} today)</button>`+["Breakfast","Lunch","Dinner"].map(m=>`<button class="rem ${S.meals.includes(m)?"sel":""}" data-x="meal" data-v="${m}">${S.meals.includes(m)?"✓ ":""}I had ${m.toLowerCase()}</button>`).join(""));
 }
