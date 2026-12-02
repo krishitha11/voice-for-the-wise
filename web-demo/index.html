@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#edf0e7"><link rel="manifest" href="./manifest.webmanifest"><link rel="icon" href="./wise-icon.svg" type="image/svg+xml">
 <title>Wise: a friendly voice companion</title>
 <style>
 :root{
@@ -642,5 +642,5 @@ const sel=$("fFrom").value;$("fFrom").innerHTML=S.contacts.map((c,i)=>`<option v
 applyA();famRender();inactReset();render();
 })();
 </script>
-</body>
+<script>if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}))}</script>\n</body>
 </html>
